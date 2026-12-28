@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 from .base import export_plot
 
 HERE = OUTPUT_DIR / "figures"
-INK, MUTED, LINE = "#192B36", "#495B64", "#CBD4D7"
-BLUE, CORAL = "#27668A", "#AC503A"
+INK, MUTED, LINE = "#1C2025", "#515B66", "#D8DCE0"
+BLUE, DARK = "#2473D4", "#303A46"
 
 # Audit tuples preserve the decision date, maturity date, net return, hold return
 # and contribution in the fractional units of appendix/data/gap-cases.json.
@@ -78,7 +78,7 @@ def gap_cases():
             ax.set_axisbelow(True)
 
         # Connect the two net portfolios only within the same historical decision.
-        for case, color, marker in zip(AUDITS, [BLUE, CORAL], ["o", "s"]):
+        for case, color, marker in zip(AUDITS, [BLUE, DARK], ["o", "s"]):
             decision, maturity, net, hold, contribution = case
             observed = [hold * 100, net * 100]
             trade.plot([0, 1], observed, color=color, marker=marker, ms=3.8, mew=0.6, lw=1.1)
@@ -127,8 +127,8 @@ def gap_cases():
             market, target, draw, method, source, credit, utility, quote = case
             credit = Decimal(credit).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
             for x, value, color, lab in [
-                (i - 0.17, float(credit), "#A2BAC8", "Source credit"),
-                (i + 0.17, utility * 10000, "#D28C66", "Reuse utility"),
+                (i - 0.17, float(credit), "#8AB6EC", "Source credit"),
+                (i + 0.17, utility * 10000, "#53677E", "Reuse utility"),
             ]:
                 reuse.bar(
                     x,

@@ -1,0 +1,18 @@
+{
+  "kind": "illustrative_examples",
+  "description": "Two independent conceptual examples, not empirical estimates. Values are net returns in percent; contributions are differences in percentage points. Within each period, rebalance and keep use common starting holdings and the same market path.",
+  "evaluation": {
+    "action": 10,
+    "reference": 15
+  },
+  "reuse": {
+    "past": {
+      "action": 15,
+      "reference": 10
+    },
+    "current": {
+      "action": 5,
+      "reference": 10
+    }
+  }
+}

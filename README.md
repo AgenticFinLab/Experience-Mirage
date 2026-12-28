@@ -22,7 +22,7 @@ python examples/reproduction/reproduce_tables.py
 python examples/reproduction/reproduce_figures.py
 ~~~
 
-Open `outputs/tables/` for CSV analyses and 25 LaTeX table files. Open `outputs/figures/` for the overview and 16 regenerated figures. This workflow is offline after installation. It needs neither model credentials nor price downloads.
+Open `outputs/tables/` for CSV analyses and 25 LaTeX table files. Open `outputs/figures/` for the overview and 14 regenerated figures. This workflow is offline after installation. It needs neither model credentials nor price downloads.
 
 ## What the experiments show
 
@@ -46,15 +46,6 @@ See [installation](docs/installation.md) and [protocols and commands](docs/exper
 | [tests](tests/) | Offline checks of assignment counts, scoring and trading semantics |
 
 ## Citation
-
-~~~bibtex
-@unpublished{zhao_experience_mirage,
-  title = {Real Returns, Misleading Lessons: Experience Mirage in Financial {LLM} Agents},
-  author = {Zhao, Yuxuan and Chen, Sijia},
-  note = {Preprint},
-  url = {https://github.com/AgenticFinLab/Experience-Mirage}
-}
-~~~
 
 ## Acknowledgments and license
 

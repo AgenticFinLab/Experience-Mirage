@@ -17,15 +17,15 @@ from .base import export_plot
 HERE = OUTPUT_DIR / "figures"
 PREVIEWS = HERE / "previews"
 TABLE = RESULTS / "attribution" / "market_reference.csv"
-INK, MUTED = "#172633", "#465767"
-BLUE, ORANGE = "#245F83", "#AC442B"
-LIGHT_BLUE, PALE_ORANGE = "#C8D9E2", "#F8E4D7"
+INK, MUTED = "#1C2025", "#515B66"
+BLUE, DARK = "#2473D4", "#303A46"
+LIGHT_BLUE, REGION = "#BBD6F6", "#E7F0FA"
 MARKETS = ["PortBench", "SP500", "FF49"]
 REFERENCES = [
-    ("Unchanged holdings", "Hold", "#447999"),
-    ("Constrained equal weight", "Equal weight", "#A2BAC8"),
-    ("Neutral mean--variance", "Neutral MV", "#D2DCE1"),
-    ("Inverse volatility", "Inverse vol.", "#D28C66"),
+    ("Unchanged holdings", "Hold", "#2473D4"),
+    ("Constrained equal weight", "Equal weight", "#8FBCEE"),
+    ("Neutral mean--variance", "Neutral MV", "#D3DCE6"),
+    ("Inverse volatility", "Inverse vol.", "#66788B"),
 ]
 
 
@@ -85,10 +85,10 @@ def figure():
     hold = net - credit
     false_success = (net > 0) & (credit < 0)
     assert (len(trades), (net > 0).sum(), false_success.sum()) == (125, 93, 58)
-    ax.add_patch(Polygon([(0, 0), (24, 0), (24, 24)], color=PALE_ORANGE, ec="none"))
+    ax.add_patch(Polygon([(0, 0), (24, 0), (24, 24)], color=REGION, ec="none"))
     for mask, fill, stroke in [
         (~false_success, LIGHT_BLUE, BLUE),
-        (false_success, "#D7825C", ORANGE),
+        (false_success, "#607287", DARK),
     ]:
         ax.scatter(
             hold[mask],
@@ -101,7 +101,7 @@ def figure():
             zorder=4,
         )
     ax.plot([-12, 24], [-12, 24], color=INK, ls=(0, (4, 2)), lw=0.78, zorder=3)
-    ax.axhline(0, color="#84909A", lw=0.55)
+    ax.axhline(0, color="#8495A8", lw=0.55)
     ax.set(
         xlim=(-12, 24),
         ylim=(-12, 24),
@@ -116,27 +116,27 @@ def figure():
         for i, trade in enumerate(trades)
         if trade["source_policy"] == "historical_mvo" and trade["decision_date"] == "2019-03-01"
     )
-    ax.plot(hold[example], net[example], "o", mfc="none", mec=ORANGE, ms=5.1, mew=0.9, zorder=5)
+    ax.plot(hold[example], net[example], "o", mfc="none", mec=DARK, ms=5.1, mew=0.9, zorder=5)
     ax.annotate(
         f"Trade {net[example]:+.2f}%\nHold {hold[example]:+.2f}%",
         xy=(hold[example], net[example]),
         xytext=(21.8, -4.0),
         ha="right",
         va="top",
-        color=ORANGE,
+        color=DARK,
         fontsize=6.8,
         linespacing=1.04,
         arrowprops={
             "arrowstyle": "-",
             "linewidth": 0.7,
-            "color": ORANGE,
+            "color": DARK,
             "connectionstyle": "angle,angleA=0,angleB=-50,rad=0",
             "shrinkA": 1.6,
             "shrinkB": 2.6,
         },
     )
     ax.set_axisbelow(True)
-    ax.grid(ls=(0, (1, 3)), lw=0.35, color="#BDCAD0")
+    ax.grid(ls=(0, (1, 3)), lw=0.35, color="#C5CFDA")
     # Group all four references within each market, with one shared probability axis.
     rates = read_rates()
     bx = fig.add_axes([0.379, 0.251, 0.258, 0.568])
@@ -151,6 +151,7 @@ def figure():
             mean,
             yerr=[mean - low, high - mean],
             fmt="none",
+            color=BLUE,
             ecolor=INK,
             elinewidth=0.65,
             capsize=1.2,
@@ -177,7 +178,7 @@ def figure():
         ylabel="Opposite signs (%)",
     )
     bx.set_axisbelow(True)
-    bx.grid(axis="y", ls=(0, (1, 3)), lw=0.4, color="#ADBBC3")
+    bx.grid(axis="y", ls=(0, (1, 3)), lw=0.4, color="#C5CFDA")
     for edge in ("top", "right"):
         bx.spines[edge].set_visible(False)
     bx.tick_params(axis="x", length=0, pad=4)
@@ -203,9 +204,9 @@ def figure():
     cutoffs = np.arange(5, 51, 5)
     size = np.ceil(len(trades) * cutoffs / 100).astype(int)
     expected = size / len(trades) * 100
-    cx.plot(cutoffs, expected, ls=(0, (3, 2)), lw=0.85, color="#707C82", zorder=2)
+    cx.plot(cutoffs, expected, ls=(0, (3, 2)), lw=0.85, color="#8495A8", zorder=2)
 
-    for highest, color, marker in [(True, BLUE, "o"), (False, ORANGE, "s")]:
+    for highest, color, marker in [(True, BLUE, "o"), (False, DARK, "s")]:
         ranked = [
             sorted(trades, key=lambda r: float(r[column]), reverse=highest)
             for column in ["actual_net_return", "decision_contribution"]
@@ -246,7 +247,7 @@ def figure():
         (10, 0),
         xytext=(-1, 4.6),
         textcoords="offset points",
-        color=ORANGE,
+        color=DARK,
         ha="center",
         fontsize=7.2,
     )
@@ -264,7 +265,7 @@ def figure():
         (38, 12.5),
         xytext=(0, -2.0),
         textcoords="offset points",
-        color=ORANGE,
+        color=DARK,
         ha="center",
         fontsize=7.5,
     )
@@ -277,7 +278,7 @@ def figure():
         ylabel="Shared trades (%)",
     )
     cx.set_axisbelow(True)
-    cx.grid(axis="y", ls=(0, (1, 3)), lw=0.4, color="#ADBBC3")
+    cx.grid(axis="y", ls=(0, (1, 3)), lw=0.4, color="#C5CFDA")
     cx.spines[["right", "top"]].set_visible(False)
 
     # Reference-style panel captions keep the three comparisons readable in order.

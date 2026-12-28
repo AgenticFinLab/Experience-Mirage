@@ -11,7 +11,7 @@ Both commands operate on the archived study in [results](../results/). No API ke
 
 ## Tables and numerical checks
 
-The first command writes analyses as CSV files and 25 LaTeX inputs under `outputs/tables/`. The names below omit the `.tex` extension. [Evaluation code](../experience_mirage/evaluation/base.py) computes the summaries. [Table code](../experience_mirage/evaluation/tables.py) fills the [layouts](../experience_mirage/evaluation/layouts/) in manuscript order. The layouts carry the column headings, captions and formatting. The command does not compile LaTeX.
+The first command writes analyses as CSV files and 25 LaTeX inputs under `outputs/tables/`. The names below omit the `.tex` extension. [Evaluation code](../experience_mirage/evaluation/base.py) computes the summaries. [Table code](../experience_mirage/evaluation/tables.py) fills the [layouts](../experience_mirage/evaluation/layouts/) in manuscript order. The layouts carry the column headings, captions and formatting. The two wide feedback tables use the LaTeX package `adjustbox`. The command does not compile LaTeX.
 
 | Analysis and source | What to check | Table files |
 | --- | --- | --- |
@@ -41,16 +41,16 @@ The second command writes PDFs to `outputs/figures/`. The overview is the suppli
 | 2 | `historical-trade-rankings` | Rankings under alternative references |
 | 3 | `feedback-return-effects` | Paired return differences |
 | 4 | `experience-mirage-case` | Trade and reuse example |
-| 5 | `applicability-returns` | Returns from reusing experience |
-| 6 | `selection-regret` | Losses and missed opportunities |
-| 7 | `thinking-and-reuse` | Paired reasoning modes |
-| 8 | `evidence-presentation-value` | Evidence and layout controls |
-| 9 | `historical-audits` | Historical trade comparisons |
-| 10 | `formation-reuse-feedback` | Crossed feedback cases |
-| 11 | `temporal-retrieval-feedback` | Earlier retrieval window |
-| 12 | `draws-and-failures` | Repetitions and invalid responses |
-| 13–15 | `cue-hy3`, `cue-doubao_pro`, `cue-glm_5_3_flash` | Model-specific cue responses |
-| 16 | `cue-choice-changes` | Choice transitions |
-| 17 | `gap-cases` | Individual cases |
+| 5 | `selection-and-regret` | Cumulative returns, local utility, selection outcomes and regret |
+| 6 | `reasoning-and-evidence` | Thinking modes, choice responses and the value of evidence |
+| 7 | `historical-audits` | Historical trade comparisons |
+| 8 | `formation-reuse-feedback` | Crossed feedback cases |
+| 9 | `temporal-retrieval-feedback` | Earlier retrieval window |
+| 10 | `draws-and-failures` | Repetitions and invalid responses |
+| 11–13 | `cue-hy3`, `cue-doubao_pro`, `cue-glm_5_3_flash` | Model-specific cue responses |
+| 14 | `cue-choice-changes` | Choice transitions |
+| 15 | `gap-cases` | Individual cases |
+
+To redraw the supplied overview with Comic Sans MS installed, run `python -m experience_mirage.visualization.overview`. Its two examples are illustrative. Figures 3, 5 and 6 use the released controlled decisions, paired portfolio paths, selection outcomes and reasoning records.
 
 See [plot inputs](../results/figures/) and [rendering code](../experience_mirage/visualization/). The source data for each analysis are read locally. The release excludes raw vendor price panels, credentials, service logs and private review correspondence.

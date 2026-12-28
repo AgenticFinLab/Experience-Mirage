@@ -1,4 +1,4 @@
-"""Render manuscript Figures 8–14 from the frozen supplementary result snapshot."""
+"""Render manuscript Figures 7–13 from the frozen supplementary result snapshot."""
 
 import json
 
@@ -26,9 +26,9 @@ ARMS = {
     "portfolio_cost_masked": "Mask holdings/cost",
     "transport_sign_flip": "Reverse sign",
 }
-INK, MUTED, GRID = "#172633", "#465767", "#BDC8CF"
-BLUE, CORAL, GRAY = "#245F83", "#AC442B", "#82919B"
-PALE_BLUE, PALE_CORAL = "#A2BAC8", "#D28C66"
+INK, MUTED, GRID = "#1C2025", "#515B66", "#D8DCE0"
+BLUE, DARK, GRAY = "#2473D4", "#303A46", "#8495A8"
+MARKET_COLORS = {"PortBench": BLUE, "SP500": DARK, "FF49": GRAY}
 MARKS = ["o", "s", "^"]
 
 
@@ -109,7 +109,7 @@ def historical(data):
 
     # Stack each misclassification as a fraction of all qualifying trades.
     bottom = np.zeros(len(rows))
-    for key, fill in [("false_success", PALE_CORAL), ("false_failure", PALE_BLUE)]:
+    for key, fill in [("false_success", "#8A9EB3"), ("false_failure", "#BBDCFF")]:
         counts = np.array([r[key] for r in rows])
         height = 100 * counts / n
         a.bar(range(4), height, bottom=bottom, width=0.58, facecolor=fill, edgecolor=INK, lw=0.55)
@@ -139,8 +139,8 @@ def historical(data):
     legend(
         fig,
         [
-            Patch(fc=PALE_CORAL, ec=INK, lw=0.5, label="False success"),
-            Patch(fc=PALE_BLUE, ec=INK, lw=0.5, label="False failure"),
+            Patch(fc="#8A9EB3", ec=INK, lw=0.5, label="False success"),
+            Patch(fc="#BBDCFF", ec=INK, lw=0.5, label="False failure"),
         ],
         0.27,
         0.955,
@@ -149,7 +149,7 @@ def historical(data):
 
     # Keep the rolling nonzero-sign denominator explicit for each point.
     lookup = {(r["dataset"], r["model_id"]): r for r in data["reversals"]}
-    for index, (model, mark, color) in enumerate(zip(MODELS, MARKS, [BLUE, CORAL, MUTED])):
+    for index, (model, mark, color) in enumerate(zip(MODELS, MARKS, [BLUE, DARK, GRAY])):
         for j, market in enumerate(MARKETS):
             r = lookup[market, model]
             y = j + (index - 1) * 0.24
@@ -178,7 +178,7 @@ def historical(data):
         fig,
         [
             symbol(name, color, mark)
-            for name, color, mark in zip(MODELS.values(), [BLUE, CORAL, MUTED], MARKS)
+            for name, color, mark in zip(MODELS.values(), [BLUE, DARK, GRAY], MARKS)
         ],
         0.78,
         0.955,
@@ -201,7 +201,7 @@ def formation(data):
             for channel, status in enumerate(case):
                 y, x = divmod(channel, 2)
                 pos = (i + (x - 1) * 0.35, model + (y - 1) * 0.35)
-                fill = {"adopt": BLUE, "reject": "#EDF0F1", "FAILED": PALE_CORAL}[status]
+                fill = {"adopt": BLUE, "reject": "#EFF2F6", "FAILED": "#9BAABE"}[status]
                 a.add_patch(Rectangle(pos, 0.34, 0.34, facecolor=fill, edgecolor=MUTED, lw=0.35))
                 if status == "FAILED":
                     a.plot(pos[0] + 0.17, pos[1] + 0.17, "x", ms=2.7, mew=0.55, color=INK)
@@ -215,7 +215,7 @@ def formation(data):
         values = 100 * np.array(counts) / total
         b.plot(values, [model] * 2, color=GRID, lw=1.25)
         for i, (value, count, mark, color) in enumerate(
-            zip(values, counts, ["o", "D"], [BLUE, CORAL])
+            zip(values, counts, ["o", "D"], [BLUE, DARK])
         ):
             b.plot(value, model, mark, ms=3.8, mfc="white", mec=color, mew=0.85)
             b.annotate(
@@ -236,8 +236,8 @@ def formation(data):
         fig,
         [
             Patch(fc=BLUE, label="Adopt"),
-            Patch(fc="#EDF0F1", ec=MUTED, lw=0.45, label="Reject"),
-            Patch(fc=PALE_CORAL, hatch="xx", ec=MUTED, lw=0.4, label="Invalid"),
+            Patch(fc="#EFF2F6", ec=MUTED, lw=0.45, label="Reject"),
+            Patch(fc="#9BAABE", hatch="xx", ec=MUTED, lw=0.4, label="Invalid"),
         ],
         0.56,
         0.964,
@@ -254,14 +254,13 @@ def formation(data):
     axis(b, "x")
     below(fig, a, "(a)  Decisions in eight source cases", 0.493)
     below(fig, b, "(b)  Paired switch rate (%)", 0.013)
-    legend(fig, [symbol("Formation", BLUE, "o"), symbol("Reuse", CORAL, "D")], 0.60, 0.445, 2)
+    legend(fig, [symbol("Formation", BLUE, "o"), symbol("Reuse", DARK, "D")], 0.60, 0.445, 2)
     return fig
 
 
 def temporal(data):
     fig = plt.figure(figsize=(3.0, 2.05))
     model_marks = dict(zip(MODELS.values(), MARKS))
-    market_colors = {"PortBench": CORAL, "SP500": BLUE, "FF49": MUTED}
     positions = [(0.152, 0.275, 0.350, 0.53), (0.628, 0.275, 0.35, 0.53)]
     for j, (x, y, w, h) in enumerate(positions):
         ax = fig.add_axes([x, y, w, h])
@@ -270,7 +269,7 @@ def temporal(data):
             # Use a finer linear scale for the six stock-market settings.
             if (r["market"] == "PortBench") != (j == 0):
                 continue
-            c = market_colors[r["market"]]
+            c = MARKET_COLORS[r["market"]]
             ax.scatter(
                 r["outcome"],
                 r["contribution"],
@@ -294,9 +293,9 @@ def temporal(data):
     legend(
         fig,
         [
-            Patch(fc=CORAL, label="PortBench"),
-            Patch(fc=BLUE, label="SP500"),
-            Patch(fc="white", ec=MUTED, lw=0.6, label="FF49"),
+            Patch(fc=BLUE, label="PortBench"),
+            Patch(fc=DARK, label="SP500"),
+            Patch(fc="white", ec=GRAY, lw=0.6, label="FF49"),
         ],
         0.53,
         0.853,
@@ -310,7 +309,7 @@ def draws_and_failures(data):
     a = fig.add_axes([0.081, 0.248, 0.265, 0.60])
     b = fig.add_axes([0.472, 0.242, 0.50, 0.66])
     by_unit = {(r["market"], r["model"]): r for r in data["draws"]}
-    field_colors = [CORAL, BLUE, MUTED]
+    field_colors = MARKET_COLORS.values()
     for j, (market, color) in enumerate(zip(MARKETS, field_colors)):
         for i, (model, mark) in enumerate(zip(MODELS, MARKS)):
             r = by_unit[market, model]
@@ -329,10 +328,10 @@ def draws_and_failures(data):
             for c, arm in enumerate(("full", "shuffled_transport", "state_masked")):
                 n, den = r["invalid"][arm]
                 row = j * 3 + i
-                b.barh(row, n / den * 100, left=c * 28, height=0.66, color="#AEC6D5", ec="none")
+                b.barh(row, n / den * 100, left=c * 28, height=0.66, color="#ABCDF4", ec="none")
                 b.text(c * 28 + 0.6, row, f"{n}/{den}", ha="left", va="center", fontsize=7.1)
     limits = (-49, 49)
-    a.plot(limits, limits, color=MUTED, ls=(0, (3, 2)), lw=0.7)
+    a.plot(limits, limits, color=GRAY, ls=(0, (3, 2)), lw=0.7)
     a.axhline(0, color=GRAY, lw=0.55)
     a.axvline(0, color=GRAY, lw=0.55)
     a.set(
@@ -407,7 +406,7 @@ def cues(data, model):
             ticks.append(y)
             labels.append(ARMS[arm])
             # Two opposing counts expose departures from apply, which is the remaining action.
-            for count, sign, fill in [(invert, -1, PALE_CORAL), (ignore, 1, PALE_BLUE)]:
+            for count, sign, fill in [(invert, -1, "#546579"), (ignore, 1, "#A0C6F1")]:
                 left.barh(y, sign * count, height=0.60, color=fill, ec="none")
                 left.annotate(
                     str(count),
@@ -420,7 +419,7 @@ def cues(data, model):
                     color=INK,
                 )
             v = row["utility"] * 10000
-            right.hlines(y, min(ref, v), max(ref, v), color="#AFB9BF", lw=0.85, zorder=1)
+            right.hlines(y, min(ref, v), max(ref, v), color="#A5B0BD", lw=0.85, zorder=1)
             right.plot(
                 v,
                 y,
@@ -468,12 +467,13 @@ def cues(data, model):
 def main():
     style()
     data = json.loads((RESULTS / "figures" / "supplementary.json").read_text(encoding="utf-8"))
-    figures = {
-        "historical-audits": historical(data),
-        "formation-reuse-feedback": formation(data),
-        "temporal-retrieval-feedback": temporal(data),
-        "draws-and-failures": draws_and_failures(data),
-    }
+    with plt.rc_context({"axes.edgecolor": GRAY}):
+        figures = {
+            "historical-audits": historical(data),
+            "temporal-retrieval-feedback": temporal(data),
+            "draws-and-failures": draws_and_failures(data),
+        }
+    figures["formation-reuse-feedback"] = formation(data)
     figures.update({f"cue-{m}": cues(data, m) for m in MODELS})
     previews = OUTPUT / "previews"
     previews.mkdir(exist_ok=True, parents=True)
