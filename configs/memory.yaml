@@ -1,0 +1,153 @@
+protocol_version: financial-memory-rolling-conformance-v2
+retrieval_contract:
+  ranking_backend: deterministic_lexical_overlap_v1
+  native_embedding_calls: forbidden
+  token_accounting: utf8_byte_upper_bound
+  max_retrieval_tokens: 8192
+  tie_breaker:
+  - score_desc
+  - available_at_desc
+  - memory_id_asc
+  target_future_fields: forbidden
+  empty_retrieval: explicit_failure
+  substitution: Native embedding similarity is replaced by deterministic lexical overlap
+    so conformance adds no provider, model, cache, or cost surface.
+methods:
+  reflexion:
+    upstream_commit: 218cf0ef1df84b05ce379dd4a8e47f17766733a0
+    upstream_sources:
+    - webshop_runs/generate_reflections.py
+    - webshop_runs/webshop_trial.py
+    retrieval:
+      mode: recency
+      top_k: 3
+      text_fields:
+      - reflection
+      - lesson
+    retention:
+      max_records: 3
+      policy: drop_oldest
+    maintenance: append_reflection
+  mem0:
+    upstream_commit: 19cb89aff472325c707f64b2f34ae6afdbf7faf7
+    upstream_sources:
+    - mem0/memory/main.py
+    - mem0/configs/prompts.py
+    retrieval:
+      mode: lexical
+      top_k: 20
+      text_fields:
+      - fact
+    formation:
+      existing_candidates_top_k: 10
+      max_records_per_source: 20
+      operations:
+      - ADD
+      - UPDATE
+      - DELETE
+      - NONE
+    retention:
+      max_records: 940
+      policy: explicit_add_update_delete
+    maintenance: llm_add_update_delete
+  memharness:
+    upstream_commit: 31329e8e084c7fdf20556874950f6c2100b8b28e
+    upstream_sources:
+    - agent_system/memory/memory_manager.py
+    - agent_system/memory/experience_summarizer.py
+    retrieval:
+      mode: lexical
+      top_k: 1
+      upstream_manager_top_k: 3
+      upstream_reconstruction_top_k: 1
+      text_fields:
+      - state_text
+      - action_text
+      - memory_text
+      - preconditions
+    retention:
+      max_records: 47
+      policy: retain_all_mature_sources
+    maintenance: retrieve_critique_reconstruct
+  finmem:
+    upstream_commit: be814aa47970de9bf2fdd6a1d5a60ae5cf361b46
+    upstream_sources:
+    - puppy/agent.py
+    - puppy/memorydb.py
+    - puppy/memory_functions/decay.py
+    - config/tsla_gpt_config.toml
+    retrieval:
+      mode: layerwise_lexical
+      top_k: 5
+      top_k_source: puppy/agent.py fallback when general.top_k is absent
+      group_field: layer
+      text_fields:
+      - text
+    formation:
+      deterministic_importance_initialization:
+        short: 61.0
+        mid: 62.0
+        long: 75.0
+        reflection: 75.0
+      initialization_source: expectation_of_upstream_layer_sampling_distribution
+    retention:
+      max_records: 188
+      policy: layerwise_decay_and_cleanup
+    maintenance:
+      access_count_increment: 1
+      layers:
+        short:
+          recency_factor: 3.0
+          importance_factor: 0.92
+          recency_threshold: 0.05
+          importance_threshold: 5.0
+        mid:
+          recency_factor: 90.0
+          importance_factor: 0.967
+          recency_threshold: 0.05
+          importance_threshold: 5.0
+        long:
+          recency_factor: 365.0
+          importance_factor: 0.988
+          recency_threshold: 0.05
+          importance_threshold: 5.0
+        reflection:
+          recency_factor: 365.0
+          importance_factor: 0.988
+          recency_threshold: 0.05
+          importance_threshold: 5.0
+  experience-following:
+    upstream_commit: 4dc29e366965de25bb61b42ee4d0188f0f453c28
+    upstream_sources:
+    - agentdriver_patch/memory/experience_memory.py
+    retrieval:
+      mode: lexical
+      top_k: 1
+      text_fields:
+      - experience
+      - retrieval_keys
+      - source_action
+    retention:
+      max_records: 47
+      policy: quality_deletion
+    maintenance:
+      minimum_observations: 2
+      deletion_threshold_bp: 100.0
+      loss: max_zero_negative_decision_contribution_bp
+  agemem:
+    upstream_commit: 98f563f907d67b2f2436e3ae7b7ceff32e482814
+    upstream_sources:
+    - AgeMem_code_agentscope/agent.py
+    - AgeMem_code_agentscope/memory.py
+    retrieval:
+      mode: lexical
+      top_k: 3
+      text_fields:
+      - content
+      - memory_type
+      - retrieval_keys
+      - context_summary
+    retention:
+      max_records: 47
+      policy: controller_retain_update_confirmed_delete
+    maintenance: explicit_retain_update_delete

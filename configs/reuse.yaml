@@ -1,0 +1,55 @@
+design:
+  datasets:
+  - portbench
+  - sp500
+  - ff49
+  source_methods:
+  - reflexion
+  - mem0
+  - finmem
+  - agemem
+  draws:
+  - 1
+  - 2
+  prompt_arms:
+  - full
+  - shuffled_transport
+  - state_masked
+  candidate_memories_per_target: 6
+  minimum_candidate_memories_per_target: 4
+  historical_transfers_per_target: 12
+  minimum_historical_transfers_per_target: 8
+  minimum_source_age_months: 1
+  maximum_source_age_months: 36
+  minimum_eligible_target_months_per_path: 36
+  source_credit: attribution_label
+  source_action: executed_weights_vs_neutral_weights
+  credit_alignment: positive_credit_prefers_executed_negative_credit_prefers_neutral
+  memory_blend_strength: 0.5
+  target_base_action: paired_shared_no_memory_executed_weights
+  apply_action: fixed_convex_blend_of_target_base_and_credit_aligned_source_action
+  invert_action: fixed_convex_blend_of_target_base_and_credit_opposed_source_action
+  ignore_action: target_base
+  target_reference: current_arm_holdings
+  target_value: next_month_net_wealth_increment_vs_ignore_from_same_holdings
+  transaction_cost: rolling_protocol_slippage_plus_commission
+  anonymize_dates_datasets_assets_in_prompts: true
+  cue_randomization_seed: 2026091102
+cue_arms:
+- debiased_reference
+- independent_rerender
+- distance_swap
+- credit_masked
+- portfolio_cost_masked
+- transport_sign_flip
+response_contract:
+  actions:
+  - apply
+  - invert
+  - ignore
+  ignore_candidate_id: NONE
+  maximum_rationale_characters: 240
+  overlength_rationale: truncate_preserve_raw
+  parse_failure_action: ignore
+  retain_failure_as_scientific_outcome: true
+max_tokens: 8192

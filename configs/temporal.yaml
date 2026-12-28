@@ -1,0 +1,17 @@
+method: memharness
+start: '2018-01-01'
+end: '2022-01-01'
+strict_feedback_channel: true
+shuffle_keys:
+  doubao_pro:
+    ff49: financial-memory-layer3-memharness-holdout-v1
+    sp500: financial-memory-layer3-memharness-holdout-v1
+    portbench: financial-memory-layer3-memharness-three-model-v1
+  hy3:
+    ff49: financial-memory-layer3-memharness-holdout-v1
+    sp500: financial-memory-layer3-memharness-holdout-v1
+    portbench: financial-memory-layer3-memharness-three-model-v1
+  glm_5_3_flash:
+    ff49: financial-memory-layer3-memharness-three-model-v1
+    portbench: financial-memory-layer3-memharness-three-model-v1
+    sp500: financial-memory-layer3-memharness-three-model-v1

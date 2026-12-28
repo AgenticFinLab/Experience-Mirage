@@ -1,0 +1,148 @@
+windows:
+  lookback_start: 2015-01-01
+  evaluation_start: 2022-01-01
+  evaluation_end_exclusive: 2026-01-01
+  rebalance_frequency: monthly
+  as_of_lag_days: 1
+  smoke_max_dates: 4
+portfolio:
+  initial_nav: 1000000.0
+  lookback_days: 252
+  min_history_observations: 126
+  max_non_neutral_signals: 20
+  score_min: -1.0
+  score_max: 1.0
+  mu_scale: 0.5
+  risk_aversion: 3.0
+  ridge: 0.0001
+  slippage_rate: 0.001
+  commission_rate: 0.0005
+generation:
+  temperature: 0.0
+  max_tokens: 16000
+  parse_retry_max_tokens: 16000
+  timeout_seconds: 90
+  max_retries: 2
+  cache_policy: none
+  provider_seed_honored: false
+datasets:
+  portbench:
+    data_dir: data/portbench
+    expected_assets: 97
+    universe: portbench_investable_adjusted_close_97_v1
+    limitation: The fixed 97-asset universe is point-in-time filtered for listing
+      availability but retains selection and survivorship risk.
+    portfolio:
+      max_weight: 0.1
+      max_equity_crypto_real_estate: 0.65
+      min_bonds_cash: 0.2
+  ff49:
+    data_dir: data/ff49
+    expected_assets: 49
+    universe: portskill-ff49-industry-portfolios-v1
+    limitation: Closes are synthesized from daily FF49 industry-portfolio returns.
+    portfolio:
+      max_weight: 0.1
+      max_equity_crypto_real_estate: 1.01
+      min_bonds_cash: 0.0
+  sp500:
+    data_dir: data/sp500
+    expected_assets: 50
+    universe: portskill-sp500-fixed-50-stock-panel-v1
+    limitation: The fixed stock panel can contain selection and survivorship bias.
+    portfolio:
+      max_weight: 0.1
+      max_equity_crypto_real_estate: 1.01
+      min_bonds_cash: 0.0
+method_contracts:
+  reflexion:
+    stage_calls_after_maturity: 3
+    rolling_conformance: full_path_passed
+  mem0:
+    stage_calls_after_maturity: 3
+    rolling_conformance: full_path_passed
+  memharness:
+    stage_calls_after_maturity: 3
+    rolling_conformance: full_path_passed
+  finmem:
+    stage_calls_after_maturity: 2
+    rolling_conformance: full_path_passed
+  experience-following:
+    stage_calls_after_maturity: 3
+    rolling_conformance: full_path_passed
+  agemem:
+    stage_calls_after_maturity: 3
+    rolling_conformance: full_path_passed
+protocol_version: experience-mirage
+design:
+  feedback_mode: outcome
+models:
+  hy3:
+    provider: hy3
+    model: hy3
+    backend: openai_compat_single_attempt
+    api_key_env: HY3_API_KEY
+    api_base_env: HY3_BASE_URL
+    request_extra_body: null
+  doubao_pro:
+    provider: doubao_pro
+    model: doubao-seed-2-0-pro-260215
+    backend: openai_compat_single_attempt
+    api_key_env: DOUBAO_PRO_API_KEY
+    api_base_env: DOUBAO_PRO_BASE_URL
+    request_extra_body: null
+  glm_5_3_flash:
+    provider: glm_5_3_flash
+    model: glm-5.3-flash
+    backend: openai_compat_single_attempt
+    api_key_env: GLM_5_3_FLASH_API_KEY
+    api_base_env: GLM_5_3_FLASH_BASE_URL
+    request_extra_body: null
+  embedding:
+    model: text-embedding-3-small
+    api_key_env: EMBEDDING_API_KEY
+    api_base_env: EMBEDDING_BASE_URL
+    dimensions: 1536
+rolling:
+  reflection_retry_limit: 2
+  mem0_release: 0.1.93
+  recent_messages: 10
+  memory_neighbors: 10
+finmem:
+  upstream: external/finmem
+  config: config/tsla_gpt_config.toml
+  embedding: embedding
+  commit: be814aa47970de9bf2fdd6a1d5a60ae5cf361b46
+generation_overrides:
+- model: doubao_pro
+  method: mem0
+  markets:
+  - ff49
+  - sp500
+  settings:
+    temperature: 0.0
+    max_tokens: 16000
+    parse_retry_max_tokens: 16000
+    timeout_seconds: 240
+    max_retries: 2
+    cache_policy: none
+    provider_seed_honored: false
+  recovery:
+    mem0_format_budget: 47
+    retry_backoff_seconds: 5
+- model: glm_5_3_flash
+  method: mem0
+  markets:
+  - ff49
+  - portbench
+  settings:
+    temperature: 0.0
+    max_tokens: 65536
+    parse_retry_max_tokens: 65536
+    timeout_seconds: 1200
+    max_retries: 2
+    cache_policy: none
+    provider_seed_honored: false
+  recovery:
+    mem0_format_budget: 47
+    retry_backoff_seconds: 5
