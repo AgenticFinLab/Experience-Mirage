@@ -1,0 +1,18 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrcrr}
+\toprule
+LLM & Market & Off (bp) & On (bp) & \makecell{On minus off\\(bp)} & \makecell{Harmful\\off/on} & \makecell{Ignore\\off/on} \\
+\midrule
+Hy3 & \texttt{PortBench} & @@ \\
+Hy3 & \texttt{SP500} & @@ \\
+Hy3 & \texttt{FF49} & @@ \\
+Doubao & \texttt{PortBench} & @@ \\
+Doubao & \texttt{SP500} & @@ \\
+Doubao & \texttt{FF49} & @@ \\
+\bottomrule
+\end{tabular}
+\caption{Paired thinking effects under original evidence. Utilities are relative to ignore from common holdings. Each mode has 96 decisions per market: 24 months, two displays, and two repeats. Intervals have 95\% simultaneous coverage across the three markets within each LLM. Harmful and ignore columns report counts out of 96 for each mode.}
+\label{tab:thinking-market-value}
+\end{table*}

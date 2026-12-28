@@ -1,0 +1,10 @@
+{
+  "unique_decisions": 5184,
+  "strict_compliant": 5184,
+  "original_valid_decisions_byte_identical": 5004,
+  "recovered_initial_invalid": 180,
+  "recovery_requests": 269,
+  "total_requests": 7251,
+  "billing_unknown": 19,
+  "format_reminder_decisions": 3
+}

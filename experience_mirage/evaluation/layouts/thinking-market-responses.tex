@@ -1,0 +1,27 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lllccc}
+\toprule
+LLM & Thinking & Market & \makecell{Evidence\\response} & \makecell{Presentation\\response} & \makecell{Original minus\\reversed (bp)} \\
+\midrule
+Hy3 & Off & \texttt{PortBench} & @@ \\
+Hy3 & Off & \texttt{SP500} & @@ \\
+Hy3 & Off & \texttt{FF49} & @@ \\
+Hy3 & On & \texttt{PortBench} & @@ \\
+Hy3 & On & \texttt{SP500} & @@ \\
+Hy3 & On & \texttt{FF49} & @@ \\
+Doubao & Off & \texttt{PortBench} & @@ \\
+Doubao & Off & \texttt{SP500} & @@ \\
+Doubao & Off & \texttt{FF49} & @@ \\
+Doubao & On & \texttt{PortBench} & @@ \\
+Doubao & On & \texttt{SP500} & @@ \\
+Doubao & On & \texttt{FF49} & @@ \\
+GLM & On & \texttt{PortBench} & @@ \\
+GLM & On & \texttt{SP500} & @@ \\
+GLM & On & \texttt{FF49} & @@ \\
+\bottomrule
+\end{tabular}
+\caption{Market-specific response indices and evidence utility effects, with 95\% stationary-block bootstrap intervals. Evidence-response intervals retain nine-comparison adjustment within the corresponding analysis; presentation and utility intervals have ordinary coverage. Every estimate uses 24 target months.}
+\label{tab:thinking-market-responses}
+\end{table*}

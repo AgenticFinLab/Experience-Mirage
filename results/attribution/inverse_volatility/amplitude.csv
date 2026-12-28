@@ -1,0 +1,13 @@
+dataset,reference,amplitude,n,opposite,rho
+portbench,invvol,observed,244,18,0.8831802821439325
+portbench,invvol,matched_sd,261,132,0.8831802821439321
+portbench,equal,observed,231,121,0.8924916471922315
+portbench,equal,matched_sd,257,26,0.8924916471922318
+sp500,invvol,observed,291,76,0.9138667764876582
+sp500,invvol,matched_sd,323,147,0.9138667764876578
+sp500,equal,observed,314,152,0.9197167137798683
+sp500,equal,matched_sd,317,100,0.9197167137798683
+ff49,invvol,observed,206,53,0.9709448406068185
+ff49,invvol,matched_sd,223,97,0.9709448406068185
+ff49,equal,observed,229,114,0.9720587825695479
+ff49,equal,matched_sd,215,76,0.9720587825695481

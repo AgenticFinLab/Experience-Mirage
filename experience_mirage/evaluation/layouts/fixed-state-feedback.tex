@@ -1,0 +1,26 @@
+\begin{table*}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Market & Reference & Within (\%) & Across (\%) & Excess (pp) & 95\% interval & Return (bp) & 95\% interval \\
+\midrule
+\texttt{PortBench} & Unchanged holdings & @@ \\
+ & Constrained equal weight & @@ \\
+ & Inverse volatility & @@ \\
+ & Neutral mean--variance & @@ \\
+\addlinespace[2pt]
+\texttt{SP500} & Unchanged holdings & @@ \\
+ & Constrained equal weight & @@ \\
+ & Inverse volatility & @@ \\
+ & Neutral mean--variance & @@ \\
+\addlinespace[2pt]
+\texttt{FF49} & Unchanged holdings & @@ \\
+ & Constrained equal weight & @@ \\
+ & Inverse volatility & @@ \\
+ & Neutral mean--variance & @@ \\
+\bottomrule
+\end{tabular}
+\caption{GLM allocations and next-month net returns under absolute and relative feedback. Excess is the across-feedback minus within-feedback allocation distance. Return is relative minus absolute. Intervals give 95\% simultaneous coverage across the 12 comparisons for each outcome.}
+\label{tab:fixed-state-feedback}
+\end{table*}

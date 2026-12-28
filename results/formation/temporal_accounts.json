@@ -1,0 +1,452 @@
+[
+  {
+    "dataset": "ff49",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 0.460946792574239,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 0.5009114317845864,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 0.31171971678441257,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 0.44539322316383,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "doubao_pro",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 0.22247079412223392,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 2.045479601336029,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 1.8838709672592562,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 1.6004168943363606,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 1.4135952259797757,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "doubao_pro",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 1.8202699818151595,
+    "failures": 1
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 0.4974052749945106,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 0.36268732287395244,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 0.4454030305345793,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 0.2228702278940391,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "hy3",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 0.38822678741098327,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 1.7131851101641487,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 1.4015826411670416,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 2.0629154708873045,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 1.429341304466483,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "hy3",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 1.1843517466661804,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 15.345321561625848,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 11.381334385812645,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 8.169238246692371,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "doubao_pro",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 10.43098942061725,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "doubao_pro",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 6.002481945032727,
+    "failures": 5
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 0.45476682901482124,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 0.40765521749448363,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 0.470217779334724,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 0.36529728572288733,
+    "failures": 0
+  },
+  {
+    "dataset": "ff49",
+    "model_id": "glm_5_3_flash",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 0.3712202978090362,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 10.83871751093022,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 9.373427903287366,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 6.516850089003076,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 8.74697481694792,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "glm_5_3_flash",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 3.992629977586409,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 1.4413319262578694,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 0.9437502234213497,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 1.1475574068029046,
+    "failures": 2
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "glm_5_3_flash",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 1.6954813754477849,
+    "failures": 0
+  },
+  {
+    "dataset": "sp500",
+    "model_id": "glm_5_3_flash",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 1.399817242360721,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "authentic",
+    "variant_id": "attribution-authentic",
+    "returns": 4.75729964096739,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "attribution",
+    "retrieval_selector": "shuffled",
+    "variant_id": "attribution-shuffled",
+    "returns": 7.138185877580852,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "authentic",
+    "variant_id": "outcome-authentic",
+    "returns": 4.280795769096712,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "hy3",
+    "arm": "memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "shuffled",
+    "variant_id": "outcome-shuffled",
+    "returns": 6.706448627431748,
+    "failures": 0
+  },
+  {
+    "dataset": "portbench",
+    "model_id": "hy3",
+    "arm": "budget_matched_no_memory",
+    "feedback_mode": "outcome",
+    "retrieval_selector": "none",
+    "variant_id": "shared-budget-control",
+    "returns": 5.894461626930511,
+    "failures": 0
+  }
+]

@@ -1,0 +1,23 @@
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llccccc}
+\toprule
+LLM & Market & \makecell{Reference\\$\lambda=0$} & \makecell{Reference\\$\lambda=3$} & \makecell{Risk penalty\\absolute} & \makecell{Risk penalty\\relative} & Interaction \\
+\midrule
+Hy3 & \texttt{PortBench} & @@ \\
+Hy3 & \texttt{SP500} & @@ \\
+Hy3 & \texttt{FF49} & @@ \\
+\midrule
+GLM & \texttt{PortBench} & @@ \\
+GLM & \texttt{SP500} & @@ \\
+GLM & \texttt{FF49} & @@ \\
+\midrule
+Doubao & \texttt{PortBench} & @@ \\
+Doubao & \texttt{SP500} & @@ \\
+Doubao & \texttt{FF49} & @@ \\
+\bottomrule
+\end{tabular}
+\caption{Factorial feedback effects in bp per target month, with ordinary 95\% stationary-block bootstrap intervals. Reference effects subtract absolute-feedback utility from relative-feedback utility at fixed $\lambda$; risk effects subtract $\lambda=0$ from $\lambda=3$. The interaction is the reference effect at $\lambda=3$ minus that at $\lambda=0$. Multiplicity-adjusted intervals for the primary reference comparison appear in Table~\ref{tab:reference-subtraction}.}
+\label{tab:feedback-factorial}
+\end{table*}

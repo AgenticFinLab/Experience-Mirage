@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# User-supplied panels, model responses and optional upstream checkouts.
+/data/
+/outputs/
+/external/
+.env.*
+!.env.example
+!results/**/*.gz

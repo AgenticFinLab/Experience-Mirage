@@ -1,0 +1,33 @@
+generation:
+  temperature: 0.0
+  max_tokens: 16384
+  timeout_seconds: 600
+repeats:
+- 1
+- 2
+conditions:
+  generated:
+  - full
+  - shuffled
+  - state_masked
+  - explicit_rule
+  evidence:
+  - E0L0
+  - E1L0
+  - E0L1
+  - E1L1
+  feedback:
+  - A0
+  - R0
+  - A3
+  - R3
+  references:
+  - absolute
+  - hold
+  - equal
+  - invvol
+  - neutral_mvo
+modes:
+  hy3: disabled
+  doubao_pro: disabled
+  glm_5_3_flash: null

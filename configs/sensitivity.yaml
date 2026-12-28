@@ -1,0 +1,10 @@
+cost_multipliers:
+- 0.5
+- 1.0
+- 2.0
+main_cost_multiplier: 1.0
+main_threshold_bp: 50
+thresholds_bp:
+- 25
+- 50
+- 100

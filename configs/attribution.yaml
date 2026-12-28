@@ -1,0 +1,17 @@
+references:
+- hold
+- equal
+- invvol
+- neutral_mvo
+threshold: 0.005
+top_fraction: 0.1
+markets:
+  portbench:
+    cluster_bootstrap_repetitions: 10000
+    cluster_bootstrap_seed: 20260827
+  sp500:
+    cluster_bootstrap_repetitions: 10000
+    cluster_bootstrap_seed: 20260828
+  ff49:
+    cluster_bootstrap_repetitions: 10000
+    cluster_bootstrap_seed: 20260828

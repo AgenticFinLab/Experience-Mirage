@@ -1,0 +1,39 @@
+\begin{table*}[!t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+\textbf{LLM} & \textbf{Market} & \textbf{Draw} & \textbf{Months} & \textbf{Full} & \textbf{No memory} & \textbf{Credit only} & \textbf{Probe} & \textbf{Best realized} \\
+\midrule
+\multirow{6}{*}{\textbf{Hy3}} & \multirow{2}{*}{\texttt{PortBench}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{\texttt{SP500}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{\texttt{FF49}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\midrule
+\multirow{6}{*}{\textbf{Doubao Pro}} & \multirow{2}{*}{\texttt{PortBench}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{\texttt{SP500}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{\texttt{FF49}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\midrule
+\multirow{6}{*}{\textbf{GLM-5.3-Flash}} & \multirow{2}{*}{\texttt{PortBench}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{\texttt{SP500}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\cmidrule(lr){2-9}
+ & \multirow{2}{*}{\texttt{FF49}} & 1 & @@ \\
+ &  & 2 & @@ \\
+\bottomrule
+\end{tabular*}
+\caption{Cumulative net returns (\%) for all 18 applicability paths. Best realized uses future returns to select actions and is a diagnostic comparator. Control policies can coincide across draws; they are not additional independent observations.}\label{tab:applicability-paths}
+\end{table*}

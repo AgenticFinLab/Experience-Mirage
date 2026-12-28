@@ -1,0 +1,20 @@
+\begin{table*}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Market & Method & Draw & \multicolumn{3}{c}{Adapted implementation} & \multicolumn{3}{c}{Original memory mechanism} \\ \cmidrule(lr){4-6}\cmidrule(l){7-9} & & & Outcome & Contribution & Difference & Outcome & Contribution & Difference \\
+\midrule
+\texttt{PortBench} & FinMem & 2 & @@ \\
+ & FinMem & 3 & @@ \\
+\addlinespace[2pt]
+\texttt{SP500} & Mem0 & 2 & @@ \\
+ & Mem0 & 3 & @@ \\
+\addlinespace[2pt]
+\texttt{FF49} & Reflexion & 2 & @@ \\
+ & Reflexion & 3 & @@ \\
+\bottomrule
+\end{tabular}
+\caption{Cumulative net returns (\%) and contribution-minus-outcome differences (pp) for GLM. Within each method and draw, all four accounts start from the same holdings and trade on identical prices. The adapted accounts also appear in Table~\ref{tab:feedback-reruns}.}
+\label{tab:memory-implementations-feedback}
+\end{table*}

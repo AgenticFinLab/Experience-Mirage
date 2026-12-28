@@ -1,0 +1,26 @@
+\begin{table*}[tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Market & Reference & Opposite/eligible & Rate (\%) & 95\% interval & Indep. (\%) & Excess interval (pp) \\
+\midrule
+\texttt{PortBench} & Unchanged holdings & @@ \\
+ & Constrained equal weight & @@ \\
+ & Inverse volatility & @@ \\
+ & Neutral mean--variance & @@ \\
+\addlinespace[2pt]
+\texttt{SP500} & Unchanged holdings & @@ \\
+ & Constrained equal weight & @@ \\
+ & Inverse volatility & @@ \\
+ & Neutral mean--variance & @@ \\
+\addlinespace[2pt]
+\texttt{FF49} & Unchanged holdings & @@ \\
+ & Constrained equal weight & @@ \\
+ & Inverse volatility & @@ \\
+ & Neutral mean--variance & @@ \\
+\bottomrule
+\end{tabular}
+\caption{Return and contribution signs for memory agents. Both magnitudes must reach 50 bp for the given reference. The independence expectation uses the observed sign frequencies. The last column gives the date-clustered 95\% interval for the observed rate minus that expectation.}
+\label{tab:agent-reference-strategies}
+\end{table*}

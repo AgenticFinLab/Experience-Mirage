@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+LLM & Thinking & Full & Shuffled & \shortstack[r]{State\\masked} & \shortstack[r]{Explicit\\rule} \\
+\midrule
+Hy3 & Off & @@ \\
+Hy3 & On & @@ \\
+Doubao & Off & @@ \\
+Doubao & On & @@ \\
+GLM & On & @@ \\
+\bottomrule
+\end{tabular*}
+\caption{Exact candidate-and-action accuracy (\%) on generated applicability tasks, with 144 choices per setting and condition. Thinking improves full-information accuracy for both Hy3 and Doubao.}
+\label{tab:learnable-applicability}
+\end{table}

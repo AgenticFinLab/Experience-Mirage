@@ -1,0 +1,49 @@
+\begin{table*}[!t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+\textbf{LLM} & \textbf{Market} & \textbf{\makecell{Changed\\rerender}} & \textbf{\makecell{Changed\\sign flip}} & \textbf{\makecell{Candidate\\only}} & \textbf{\makecell{Direction\\only}} & \textbf{Both} & \textbf{\makecell{Use/ignore\\switch}} \\
+\midrule
+\multirow{3}{*}{\textbf{Hy3}} & \texttt{PortBench} & @@ \\
+ & \texttt{SP500} & @@ \\
+ & \texttt{FF49} & @@ \\
+\midrule
+\multirow{3}{*}{\textbf{Doubao Pro}} & \texttt{PortBench} & @@ \\
+ & \texttt{SP500} & @@ \\
+ & \texttt{FF49} & @@ \\
+\midrule
+\multirow{3}{*}{\textbf{GLM-5.3-Flash}} & \texttt{PortBench} & @@ \\
+ & \texttt{SP500} & @@ \\
+ & \texttt{FF49} & @@ \\
+\bottomrule
+\end{tabular*}
+\caption{Exploratory paired response decomposition. Each row contains 48 decisions (24 months, two draws); failures retain the recorded ignore action. Changed compares the full candidate/action choice with the reference. The final four columns partition the sign-flip changes: candidate only, direction only, both, and switching between ignore and reuse.}\label{tab:response-decomposition}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\textbf{LLM} & \textbf{Market} & \textbf{Reference utility} & \textbf{Reference $-$ sign flip} \\
+\midrule
+\multirow{3}{*}{\textbf{Hy3}} & \texttt{PortBench} & @@ \\
+ & \texttt{SP500} & @@ \\
+ & \texttt{FF49} & @@ \\
+\midrule
+\multirow{3}{*}{\textbf{Doubao Pro}} & \texttt{PortBench} & @@ \\
+ & \texttt{SP500} & @@ \\
+ & \texttt{FF49} & @@ \\
+\midrule
+\multirow{3}{*}{\textbf{GLM-5.3-Flash}} & \texttt{PortBench} & @@ \\
+ & \texttt{SP500} & @@ \\
+ & \texttt{FF49} & @@ \\
+\bottomrule
+\end{tabular*}
+\caption{Local utility on the same cue sample (bp per target month). Reference utility is relative to ignore; the final column compares unaltered with sign-flipped evidence. Means average the 48 month--draw decisions in each row.}\label{tab:response-local-value}
+\end{table*}

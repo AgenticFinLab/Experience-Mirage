@@ -1,0 +1,48 @@
+\begin{table*}[!t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+\textbf{LLM} & \textbf{Metric} & \textbf{\texttt{PortBench}} & \textbf{\texttt{SP500}} & \textbf{\texttt{FF49}} \\
+\midrule
+\multirow{11}{*}{\textbf{Hy3}} & Credit-mask choice consistency & @@ \\
+ & Swapped minimum selected & @@ \\
+ & First display, either render & @@ \\
+ & Portfolio-mask choice consistency & @@ \\
+ & First display, reference & @@ \\
+ & True nearest, reference & @@ \\
+ & First display, rerender & @@ \\
+ & Rerender choice consistency & @@ \\
+ & Sign-flip direct reversal & @@ \\
+ & Sign-flip type consistency & @@ \\
+ & Sign-flip choice consistency & @@ \\
+\midrule
+\multirow{11}{*}{\textbf{Doubao Pro}} & Credit-mask choice consistency & @@ \\
+ & Swapped minimum selected & @@ \\
+ & First display, either render & @@ \\
+ & Portfolio-mask choice consistency & @@ \\
+ & First display, reference & @@ \\
+ & True nearest, reference & @@ \\
+ & First display, rerender & @@ \\
+ & Rerender choice consistency & @@ \\
+ & Sign-flip direct reversal & @@ \\
+ & Sign-flip type consistency & @@ \\
+ & Sign-flip choice consistency & @@ \\
+\midrule
+\multirow{11}{*}{\textbf{GLM-5.3-Flash}} & Credit-mask choice consistency & @@ \\
+ & Swapped minimum selected & @@ \\
+ & First display, either render & @@ \\
+ & Portfolio-mask choice consistency & @@ \\
+ & First display, reference & @@ \\
+ & True nearest, reference & @@ \\
+ & First display, rerender & @@ \\
+ & Rerender choice consistency & @@ \\
+ & Sign-flip direct reversal & @@ \\
+ & Sign-flip type consistency & @@ \\
+ & Sign-flip choice consistency & @@ \\
+\bottomrule
+\end{tabular*}
+\caption{Complete cue metrics with their original 95\% stationary-block bootstrap intervals, in percent.}\label{tab:cue-metric-intervals}
+\end{table*}

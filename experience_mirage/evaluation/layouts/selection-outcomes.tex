@@ -1,0 +1,25 @@
+\begin{table*}[!t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+\toprule
+\textbf{LLM} & \textbf{Market} & \textbf{\makecell{Harm\\$U^*=0$}} & \textbf{\makecell{Harm\\$U^*>0$}} & \textbf{Useful} & \textbf{\makecell{Ignore\\$U^*>0$}} & \textbf{\makecell{Ignore\\$U^*=0$}} & \textbf{\makecell{Mean\\harm}} & \textbf{\makecell{Mean\\forgone}} \\
+\midrule
+Hy3 & \texttt{PortBench} & @@ \\
+Hy3 & \texttt{SP500} & @@ \\
+Hy3 & \texttt{FF49} & @@ \\
+\midrule
+Doubao Pro & \texttt{PortBench} & @@ \\
+Doubao Pro & \texttt{SP500} & @@ \\
+Doubao Pro & \texttt{FF49} & @@ \\
+\midrule
+GLM-5.3-Flash & \texttt{PortBench} & @@ \\
+GLM-5.3-Flash & \texttt{SP500} & @@ \\
+GLM-5.3-Flash & \texttt{FF49} & @@ \\
+\bottomrule
+\end{tabular*}
+\caption{Selection outcomes in the cue reference condition. The five count columns sum to 48 per row. Harm denotes $U<0$, useful denotes $U>0$, and $U^*$ is the best available utility including ignore. Mean harm and forgone gains are in bp per target month, averaged over all 48 decisions; their sum is mean local regret. One invalid GLM--\texttt{PortBench} output remains ignore with $U^*=0$.}
+\label{tab:selection-outcomes}
+\end{table*}

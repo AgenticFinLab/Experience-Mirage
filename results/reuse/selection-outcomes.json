@@ -1,0 +1,170 @@
+{
+  "condition": "debiased_reference",
+  "analysis": "Exploratory local selection outcomes",
+  "unit": "model-market-month-draw; 24 months and two draws per setting",
+  "zero_tolerance": 1e-12,
+  "settings": [
+    {
+      "model": "hy3",
+      "market": "portbench",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 0,
+      "counts": {
+        "harm_no_gain": 2,
+        "harm_available_gain": 14,
+        "useful_reuse": 20,
+        "ignore_available_gain": 12,
+        "ignore_no_gain": 0
+      },
+      "mean_utility_bp": 46.171712958236114,
+      "mean_harm_bp": 79.87030101058932,
+      "mean_forgone_bp": 199.9251731729396,
+      "mean_regret_bp": 279.7954741835289
+    },
+    {
+      "model": "hy3",
+      "market": "sp500",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 0,
+      "counts": {
+        "harm_no_gain": 8,
+        "harm_available_gain": 17,
+        "useful_reuse": 14,
+        "ignore_available_gain": 5,
+        "ignore_no_gain": 4
+      },
+      "mean_utility_bp": -33.91716134017083,
+      "mean_harm_bp": 68.71847389197323,
+      "mean_forgone_bp": 69.81492956863286,
+      "mean_regret_bp": 138.53340346060608
+    },
+    {
+      "model": "hy3",
+      "market": "ff49",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 0,
+      "counts": {
+        "harm_no_gain": 7,
+        "harm_available_gain": 6,
+        "useful_reuse": 33,
+        "ignore_available_gain": 1,
+        "ignore_no_gain": 1
+      },
+      "mean_utility_bp": 36.795255883890654,
+      "mean_harm_bp": 37.116857087041154,
+      "mean_forgone_bp": 63.79523733915452,
+      "mean_regret_bp": 100.91209442619568
+    },
+    {
+      "model": "doubao_pro",
+      "market": "portbench",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 0,
+      "counts": {
+        "harm_no_gain": 8,
+        "harm_available_gain": 15,
+        "useful_reuse": 25,
+        "ignore_available_gain": 0,
+        "ignore_no_gain": 0
+      },
+      "mean_utility_bp": -9.320177021386115,
+      "mean_harm_bp": 62.822768315044684,
+      "mean_forgone_bp": 105.44498648269958,
+      "mean_regret_bp": 168.26775479774426
+    },
+    {
+      "model": "doubao_pro",
+      "market": "sp500",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 0,
+      "counts": {
+        "harm_no_gain": 10,
+        "harm_available_gain": 16,
+        "useful_reuse": 22,
+        "ignore_available_gain": 0,
+        "ignore_no_gain": 0
+      },
+      "mean_utility_bp": -39.11932630430742,
+      "mean_harm_bp": 95.74751570821387,
+      "mean_forgone_bp": 89.81537555146384,
+      "mean_regret_bp": 185.5628912596777
+    },
+    {
+      "model": "doubao_pro",
+      "market": "ff49",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 0,
+      "counts": {
+        "harm_no_gain": 4,
+        "harm_available_gain": 13,
+        "useful_reuse": 28,
+        "ignore_available_gain": 3,
+        "ignore_no_gain": 0
+      },
+      "mean_utility_bp": 10.426917347753964,
+      "mean_harm_bp": 35.00608813984824,
+      "mean_forgone_bp": 83.87855048779969,
+      "mean_regret_bp": 118.88463862764792
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "portbench",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 1,
+      "counts": {
+        "harm_no_gain": 7,
+        "harm_available_gain": 14,
+        "useful_reuse": 16,
+        "ignore_available_gain": 10,
+        "ignore_no_gain": 1
+      },
+      "mean_utility_bp": -55.29144871985333,
+      "mean_harm_bp": 109.41825098292045,
+      "mean_forgone_bp": 168.46428568205312,
+      "mean_regret_bp": 277.8825366649736
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "sp500",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 0,
+      "counts": {
+        "harm_no_gain": 7,
+        "harm_available_gain": 4,
+        "useful_reuse": 26,
+        "ignore_available_gain": 6,
+        "ignore_no_gain": 5
+      },
+      "mean_utility_bp": 46.5789852439673,
+      "mean_harm_bp": 20.89691629072787,
+      "mean_forgone_bp": 86.9716958175732,
+      "mean_regret_bp": 107.86861210830108
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "ff49",
+      "decisions": 48,
+      "months": 24,
+      "invalid_reference_outputs": 0,
+      "counts": {
+        "harm_no_gain": 4,
+        "harm_available_gain": 13,
+        "useful_reuse": 16,
+        "ignore_available_gain": 13,
+        "ignore_no_gain": 2
+      },
+      "mean_utility_bp": 6.406621105824138,
+      "mean_harm_bp": 29.73009030565602,
+      "mean_forgone_bp": 69.96286750292298,
+      "mean_regret_bp": 99.692957808579
+    }
+  ]
+}

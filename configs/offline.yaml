@@ -1,0 +1,43 @@
+datasets:
+- portbench
+- sp500
+- ff49
+inference:
+  primary_comparators:
+  - current_only
+  - shuffled_history
+  - direct_current
+  - random_expectation
+  - credit_only
+  - nearest_state
+  unit: common_calendar_target_month
+  aggregation: nine_model_dataset_units_equal_weight
+  bootstrap_repetitions: 5000
+  mean_stationary_block_months: 3
+  seed: 20260913
+  simultaneous_alpha: 0.05
+  interval: two_sided_Bonferroni_for_six_primary_contrasts
+  signal_gate: all_six_lower_bounds_above_zero_and_full_minus_current_and_shuffled_positive_in_each_dataset
+  economic_gate: signal_gate_and_positive_unconditional_full_zero_threshold_policy_value
+  missing_unit: no_nine_unit_pass
+learners:
+  family: RBF_kernel_ridge
+  regularization: 1.0
+  kernel: exp_negative_squared_standardized_distance_over_nonconstant_feature_count
+  standardization: training_only_month_weighted_mean_and_variance
+  label_centering: training_month_weighted_mean
+  row_weights: each_training_target_month_total_one
+  hyperparameter_search: none
+  solver: exact_dense_positive_definite_solve
+time:
+  initial_training:
+  - '2022-01-01'
+  - '2024-01-01'
+  evaluation:
+  - '2024-01-01'
+  - '2026-01-01'
+  minimum_training_months: 12
+  minimum_evaluated_months: 18
+  training_rule: only_target_maturities_strictly_before_current_cutoff
+  settlement_rule: persist_forecast_before_reading_current_target_returns
+  final_contract: censored_without_2026_access

@@ -1,0 +1,16 @@
+dataset,condition,planned,first_terminal,first_formation_failures,first_decision_failures,repaired_attempted,repaired_valid,effective_valid
+portbench,absolute,48,48,2,4,6,6,48
+portbench,hold,48,48,2,6,8,8,48
+portbench,equal,48,48,2,6,8,8,48
+portbench,invvol,48,48,1,7,8,8,48
+portbench,neutral_mvo,48,48,1,8,9,9,48
+sp500,absolute,48,48,2,7,9,9,48
+sp500,hold,48,48,0,5,5,5,48
+sp500,equal,48,48,2,6,8,8,48
+sp500,invvol,48,48,0,4,4,4,48
+sp500,neutral_mvo,48,48,1,2,3,3,48
+ff49,absolute,48,48,3,4,7,7,48
+ff49,hold,48,48,1,7,8,8,48
+ff49,equal,48,48,2,5,7,7,48
+ff49,invvol,48,48,0,8,8,8,48
+ff49,neutral_mvo,48,48,1,2,3,3,48

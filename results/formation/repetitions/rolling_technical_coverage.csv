@@ -1,0 +1,7 @@
+cell,first_months,first_valid,first_failures,first_terminal,replay_months,replay_valid,replay_failures,replay_terminal
+ff49__glm_5_3_flash__reflexion__full__attribution__r2,48,48,0,True,48,48,0,True
+ff49__glm_5_3_flash__reflexion__full__outcome__r2,48,45,3,True,48,48,0,True
+sp500__glm_5_3_flash__mem0__adapted__attribution__r2,48,10,38,True,48,47,1,True
+sp500__glm_5_3_flash__mem0__adapted__outcome__r2,48,45,3,True,48,48,0,True
+sp500__glm_5_3_flash__mem0__full__attribution__r2,10,9,1,False,48,48,0,True
+sp500__glm_5_3_flash__mem0__full__outcome__r2,11,11,0,False,48,46,2,True
