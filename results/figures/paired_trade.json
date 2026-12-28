@@ -1,0 +1,44 @@
+{
+  "model": "GLM",
+  "market": "PortBench",
+  "historical_month": "2022-01",
+  "current_month": "2022-04",
+  "risk_penalty": 0,
+  "case_scope": "Selected paired example. Current allocations, costs and returns average two repeats. Lessons are paraphrased; arrows show the recorded sequence, not isolated sentence effects.",
+  "held_fixed": [
+    "historical state and action",
+    "current information and holdings",
+    "optimizer and execution model"
+  ],
+  "historical_score_definition": "Sum of cost-adjusted daily returns, minus the neutral mean-variance reference for contribution feedback; not compounded historical portfolio return.",
+  "outcome": {
+    "id": "Outcome",
+    "label": "Outcome\nfeedback",
+    "historical_feedback_bp": -994.63,
+    "evaluation_note": "Past loss",
+    "lesson_lines": "Use short-term momentum\ncautiously in sideways\nmarkets.",
+    "decision_lines": "Less NVDA /\nETH exposure",
+    "current_net_return_percent": -5.67,
+    "asset_weights_percent": {
+      "NVDA": 0,
+      "ETH": 0
+    }
+  },
+  "contribution": {
+    "id": "Contribution",
+    "label": "Contribution\nfeedback",
+    "historical_feedback_bp": 349.69,
+    "evaluation_note": "vs. reference",
+    "lesson_lines": "Favor momentum with\nvolatility screening in\nselecting assets.",
+    "decision_lines": "More NVDA /\nETH exposure",
+    "current_net_return_percent": -14.34,
+    "asset_weights_percent": {
+      "NVDA": 10,
+      "ETH": 10
+    }
+  },
+  "asset_returns_percent": {
+    "NVDA": -30.57,
+    "ETH": -18.03
+  }
+}

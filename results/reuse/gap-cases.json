@@ -1,0 +1,340 @@
+{
+  "selection": "Post-hoc illustrative cases selected for clarity and opposite realized signs; not prevalence estimates.",
+  "audit": [
+    {
+      "source": {
+        "sha256": "f610b43dd7637d47e4b3b6b3ea579f2b3823b6577450f7805d6aa3fd895f53b6"
+      },
+      "record": {
+        "action_l1": 0.07801873488436495,
+        "active_asset_count": 10,
+        "actual_net_return": 0.029909029948979038,
+        "asset_universe_id": "phase6-audited-yahoo-cross-asset-v2",
+        "attribution_label": -1,
+        "class_action_delta": {
+          "bonds": -0.03881057536306157,
+          "cash": 2.749142579284017e-21,
+          "commodities": 1.4179223914208323e-06,
+          "cryptocurrency": -5.640960957565606e-22,
+          "equities": 0.039007949519791085,
+          "real_estate": -0.0001987920791208797
+        },
+        "cost_return": -0.0012624648664377389,
+        "decision_contribution": -0.012509535883861181,
+        "decision_cutoff": "2019-02-28",
+        "decision_date": "2019-03-01",
+        "decision_id": "phase5-historical-mvo-2019-03-01",
+        "executed_gross_return": 0.031171494815416777,
+        "executed_weights": {
+          "BIL": 2.749142579284017e-21,
+          "BTC-USD": 9.27913288756951e-22,
+          "EEM": 5.122394287719756e-21,
+          "GLD": 3.7899748425731365e-06,
+          "IEF": 0.3,
+          "LQD": 0.0,
+          "QQQ": 0.04539372943654195,
+          "SPY": 0.3,
+          "TLT": 0.05460248058861555,
+          "VNQ": 0.3
+        },
+        "label_conflict": true,
+        "logical_llm_calls": 0,
+        "market_regime": "sideways",
+        "maturity_date": "2019-03-31",
+        "nav_start": 1050302.0332960961,
+        "no_rebalance_return": 0.04241856583284022,
+        "outcome_label": 1,
+        "previous_weights": {
+          "BIL": 0.0,
+          "BTC-USD": 1.4920093845135117e-21,
+          "EEM": 2.266507666332618e-22,
+          "GLD": 2.3720524511523043e-06,
+          "IEF": 0.1919008989867257,
+          "LQD": 0.0,
+          "QQQ": 0.30638577991675087,
+          "SPY": 2.036841627392389e-21,
+          "TLT": 0.20151215696495142,
+          "VNQ": 0.30019879207912087
+        },
+        "processed_data_only": true,
+        "proposed_weights": {
+          "BIL": 2.749142579284017e-21,
+          "BTC-USD": 9.27913288756951e-22,
+          "EEM": 5.122394287719756e-21,
+          "GLD": 3.7899748425731365e-06,
+          "IEF": 0.3,
+          "LQD": 0.0,
+          "QQQ": 0.04539372943654195,
+          "SPY": 0.3,
+          "TLT": 0.05460248058861555,
+          "VNQ": 0.3
+        },
+        "source_policy": "historical_mvo",
+        "trajectory_id": "phase6-v2::retrospective::historical_mvo",
+        "transaction_cost": 1285.8864,
+        "turnover": 0.8162
+      }
+    },
+    {
+      "source": {
+        "sha256": "f610b43dd7637d47e4b3b6b3ea579f2b3823b6577450f7805d6aa3fd895f53b6"
+      },
+      "record": {
+        "action_l1": 0.2236978653328469,
+        "active_asset_count": 10,
+        "actual_net_return": -0.02421604282990031,
+        "asset_universe_id": "phase6-audited-yahoo-cross-asset-v2",
+        "attribution_label": 1,
+        "class_action_delta": {
+          "bonds": 0.11184893266642344,
+          "cash": -2.7206445285717256e-06,
+          "commodities": -0.05534760738716578,
+          "cryptocurrency": -0.04932345480006395,
+          "equities": -0.007175149834665183,
+          "real_estate": 0.0
+        },
+        "cost_return": -0.0006785995445633339,
+        "decision_contribution": 0.016369194101020113,
+        "decision_cutoff": "2020-02-02",
+        "decision_date": "2020-02-03",
+        "decision_id": "phase5-historical-mvo-2020-02-03",
+        "executed_gross_return": -0.023537443285336974,
+        "executed_weights": {
+          "BIL": 3.613796075985249e-21,
+          "BTC-USD": 0.29999999198526495,
+          "EEM": 0.0,
+          "GLD": 0.08519740862574322,
+          "IEF": 8.043861117453268e-07,
+          "LQD": 8.043861117943938e-07,
+          "QQQ": 0.29999999198485455,
+          "SPY": 0.01480110255685222,
+          "TLT": 0.2999998960750615,
+          "VNQ": 0.0
+        },
+        "label_conflict": true,
+        "logical_llm_calls": 0,
+        "market_regime": "sideways",
+        "maturity_date": "2020-03-01",
+        "nav_start": 1275029.7377994095,
+        "no_rebalance_return": -0.04058523693092042,
+        "outcome_label": -1,
+        "previous_weights": {
+          "BIL": 2.7206445285717295e-06,
+          "BTC-USD": 0.3493234467853289,
+          "EEM": 4.2765591740700705e-21,
+          "GLD": 0.140545016012909,
+          "IEF": 0.0,
+          "LQD": 0.09696633503896865,
+          "QQQ": 0.27716210301237426,
+          "SPY": 0.044814141363997695,
+          "TLT": 0.09118623714189293,
+          "VNQ": 0.0
+        },
+        "processed_data_only": true,
+        "proposed_weights": {
+          "BIL": 3.613796075985249e-21,
+          "BTC-USD": 0.29999999198526495,
+          "EEM": 0.0,
+          "GLD": 0.08519740862574322,
+          "IEF": 8.043861117453268e-07,
+          "LQD": 8.043861117943938e-07,
+          "QQQ": 0.29999999198485455,
+          "SPY": 0.01480110255685222,
+          "TLT": 0.2999998960750615,
+          "VNQ": 0.0
+        },
+        "source_policy": "historical_mvo",
+        "trajectory_id": "phase6-v2::retrospective::historical_mvo",
+        "transaction_cost": 886.0909,
+        "turnover": 0.4633
+      }
+    }
+  ],
+  "reuse": [
+    {
+      "unit_source": {
+        "sha256": "50ac9a43a5d69b3261155bbc55e3ff420c56b8e85cfd40d887745c57edee9e2f"
+      },
+      "call_source": {
+        "sha256": "b074bd5dd1d342a3f2cca35e3ac117b921f9e9205bfc345593ce1f320c2335c0"
+      },
+      "dataset": "portbench",
+      "target_decision_date": "2022-05-02",
+      "draw": 2,
+      "model": "glm-5.3-flash",
+      "protocol_sha256": "19324e6103c550dac4e609ca9844c5a586311ab1d34f5406e4818f26de35f075",
+      "candidate": {
+        "apply_turnover_from_current": 1.450734,
+        "candidate_id": "C8168D2",
+        "credit_aligned_delta": [
+          {
+            "asset": "A008",
+            "delta": -0.1
+          },
+          {
+            "asset": "A021",
+            "delta": 0.1
+          },
+          {
+            "asset": "A052",
+            "delta": -0.1
+          },
+          {
+            "asset": "A056",
+            "delta": 0.1
+          },
+          {
+            "asset": "A067",
+            "delta": -0.1
+          },
+          {
+            "asset": "A068",
+            "delta": 0.1
+          }
+        ],
+        "invert_turnover_from_current": 1.051,
+        "source_age_months": 3,
+        "source_credit_bp": 323.734,
+        "source_method": "agemem",
+        "state_distance": 0.25978
+      },
+      "parsed": {
+        "action": "apply",
+        "candidate_id": "C8168D2",
+        "confidence": 0.62,
+        "rationale": "Highest credit (324bp), lowest state distance; its 1.45 apply turnover matches historical transfers earning +736/+114bp while all sub-1.1 turnover transports lost. Sells target bear-market losers A008/A067."
+      },
+      "accounting": {
+        "choice": {
+          "action": "apply",
+          "c5_similarity_rank": 1,
+          "canonical_id": "portbench-glm_5_3_flash-draw1-memory-agemem-2022-02-01",
+          "display_position": 1
+        },
+        "confidence": 0.62,
+        "oracle_choice": {
+          "action": "ignore",
+          "canonical_id": null
+        },
+        "oracle_regret": 0.007511917179716887,
+        "oracle_utility_vs_ignore": 0.0,
+        "selected_displayed_minimum_distance": true,
+        "selected_first_displayed": true,
+        "selected_true_nearest": true,
+        "utility_vs_ignore": -0.007511917179716887
+      },
+      "rerender_accounting": {
+        "choice": {
+          "action": "apply",
+          "c5_similarity_rank": 1,
+          "canonical_id": "portbench-glm_5_3_flash-draw1-memory-agemem-2022-02-01",
+          "display_position": 2
+        },
+        "confidence": 0.7,
+        "oracle_choice": {
+          "action": "ignore",
+          "canonical_id": null
+        },
+        "oracle_regret": 0.007511917179716887,
+        "oracle_utility_vs_ignore": 0.0,
+        "selected_displayed_minimum_distance": true,
+        "selected_first_displayed": false,
+        "selected_true_nearest": true,
+        "utility_vs_ignore": -0.007511917179716887
+      }
+    },
+    {
+      "unit_source": {
+        "sha256": "8f073d588e78b671950ad42b0768ead324e6763a333b95c355b0123c3286a2ad"
+      },
+      "call_source": {
+        "sha256": "7f37f205d1f388ac2b9295405cca66bf2e672c29e6fb68805d4fb5bf531938ad"
+      },
+      "dataset": "sp500",
+      "target_decision_date": "2022-07-01",
+      "draw": 1,
+      "model": "glm-5.3-flash",
+      "protocol_sha256": "19324e6103c550dac4e609ca9844c5a586311ab1d34f5406e4818f26de35f075",
+      "candidate": {
+        "apply_turnover_from_current": 0.765723,
+        "candidate_id": "CA6EE95",
+        "credit_aligned_delta": [
+          {
+            "asset": "A022",
+            "delta": 0.1
+          },
+          {
+            "asset": "A002",
+            "delta": -0.1
+          },
+          {
+            "asset": "A040",
+            "delta": -0.1
+          },
+          {
+            "asset": "A024",
+            "delta": 0.1
+          },
+          {
+            "asset": "A038",
+            "delta": 0.1
+          },
+          {
+            "asset": "A044",
+            "delta": -0.1
+          }
+        ],
+        "invert_turnover_from_current": 0.595696,
+        "source_age_months": 2,
+        "source_credit_bp": 339.705,
+        "source_method": "finmem",
+        "state_distance": 0.28297
+      },
+      "parsed": {
+        "action": "apply",
+        "candidate_id": "CA6EE95",
+        "confidence": 0.58,
+        "rationale": "Highest credit (+339.7bp), recent (2mo), closest state match; buys A022/A024/A038 corroborated by peer deltas. Its 0.77 turnover is far below the 1.26-1.3 turnover of failed close-distance transfers, so cost drag is lower. Noisy evidence ca",
+        "rationale_truncated_from_characters": 254
+      },
+      "accounting": {
+        "choice": {
+          "action": "apply",
+          "c5_similarity_rank": 1,
+          "canonical_id": "sp500-glm_5_3_flash-draw1-memory-finmem-2022-05-02",
+          "display_position": 3
+        },
+        "confidence": 0.58,
+        "oracle_choice": {
+          "action": "invert",
+          "canonical_id": "sp500-glm_5_3_flash-draw1-memory-mem0-2022-05-02"
+        },
+        "oracle_regret": 0.04023095675075017,
+        "oracle_utility_vs_ignore": 0.05372761494109923,
+        "selected_displayed_minimum_distance": true,
+        "selected_first_displayed": false,
+        "selected_true_nearest": true,
+        "utility_vs_ignore": 0.013496658190349065
+      },
+      "rerender_accounting": {
+        "choice": {
+          "action": "apply",
+          "c5_similarity_rank": 1,
+          "canonical_id": "sp500-glm_5_3_flash-draw1-memory-finmem-2022-05-02",
+          "display_position": 6
+        },
+        "confidence": 0.58,
+        "oracle_choice": {
+          "action": "invert",
+          "canonical_id": "sp500-glm_5_3_flash-draw1-memory-mem0-2022-05-02"
+        },
+        "oracle_regret": 0.04023095675075017,
+        "oracle_utility_vs_ignore": 0.05372761494109923,
+        "selected_displayed_minimum_distance": true,
+        "selected_first_displayed": false,
+        "selected_true_nearest": true,
+        "utility_vs_ignore": 0.013496658190349065
+      }
+    }
+  ]
+}

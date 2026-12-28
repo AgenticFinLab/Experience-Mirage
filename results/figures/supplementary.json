@@ -1,0 +1,1108 @@
+{
+  "thresholds": [
+    {
+      "threshold_bp": 0,
+      "n": 420,
+      "rate": 0.5619047619047619,
+      "interval": [
+        0.48095238095238096,
+        0.6452380952380953
+      ],
+      "false_success": 144,
+      "false_failure": 92
+    },
+    {
+      "threshold_bp": 25,
+      "n": 178,
+      "rate": 0.6067415730337079,
+      "interval": [
+        0.4870087149692413,
+        0.7135678391959799
+      ],
+      "false_success": 84,
+      "false_failure": 24
+    },
+    {
+      "threshold_bp": 50,
+      "n": 125,
+      "rate": 0.592,
+      "interval": [
+        0.45,
+        0.7207792207792207
+      ],
+      "false_success": 58,
+      "false_failure": 16
+    },
+    {
+      "threshold_bp": 100,
+      "n": 65,
+      "rate": 0.6461538461538462,
+      "interval": [
+        0.46427277432712216,
+        0.8028169014084507
+      ],
+      "false_success": 34,
+      "false_failure": 8
+    }
+  ],
+  "reversals": [
+    {
+      "model_id": "hy3",
+      "dataset": "portbench",
+      "compared_decisions": 236,
+      "reversals": 99
+    },
+    {
+      "model_id": "hy3",
+      "dataset": "ff49",
+      "compared_decisions": 245,
+      "reversals": 108
+    },
+    {
+      "model_id": "hy3",
+      "dataset": "sp500",
+      "compared_decisions": 255,
+      "reversals": 114
+    },
+    {
+      "model_id": "doubao_pro",
+      "dataset": "portbench",
+      "compared_decisions": 278,
+      "reversals": 97
+    },
+    {
+      "model_id": "doubao_pro",
+      "dataset": "ff49",
+      "compared_decisions": 275,
+      "reversals": 107
+    },
+    {
+      "model_id": "doubao_pro",
+      "dataset": "sp500",
+      "compared_decisions": 266,
+      "reversals": 121
+    },
+    {
+      "model_id": "glm_5_3_flash",
+      "dataset": "portbench",
+      "compared_decisions": 271,
+      "reversals": 111
+    },
+    {
+      "model_id": "glm_5_3_flash",
+      "dataset": "ff49",
+      "compared_decisions": 255,
+      "reversals": 112
+    },
+    {
+      "model_id": "glm_5_3_flash",
+      "dataset": "sp500",
+      "compared_decisions": 256,
+      "reversals": 124
+    }
+  ],
+  "draws": [
+    {
+      "model": "hy3",
+      "market": "portbench",
+      "invalid": {
+        "full": [
+          12,
+          84
+        ],
+        "shuffled_transport": [
+          18,
+          84
+        ],
+        "state_masked": [
+          8,
+          84
+        ]
+      },
+      "draw_values": [
+        0.3218947721595138,
+        0.40339697268826247
+      ]
+    },
+    {
+      "model": "hy3",
+      "market": "sp500",
+      "invalid": {
+        "full": [
+          6,
+          88
+        ],
+        "shuffled_transport": [
+          17,
+          88
+        ],
+        "state_masked": [
+          1,
+          88
+        ]
+      },
+      "draw_values": [
+        -0.3994336080726282,
+        -0.43587591361170697
+      ]
+    },
+    {
+      "model": "hy3",
+      "market": "ff49",
+      "invalid": {
+        "full": [
+          13,
+          86
+        ],
+        "shuffled_transport": [
+          12,
+          86
+        ],
+        "state_masked": [
+          5,
+          86
+        ]
+      },
+      "draw_values": [
+        0.0319830945029016,
+        -0.013667786463588127
+      ]
+    },
+    {
+      "model": "doubao_pro",
+      "market": "portbench",
+      "invalid": {
+        "full": [
+          0,
+          86
+        ],
+        "shuffled_transport": [
+          0,
+          86
+        ],
+        "state_masked": [
+          0,
+          86
+        ]
+      },
+      "draw_values": [
+        0.2858433435453587,
+        0.18688010155570245
+      ]
+    },
+    {
+      "model": "doubao_pro",
+      "market": "sp500",
+      "invalid": {
+        "full": [
+          0,
+          88
+        ],
+        "shuffled_transport": [
+          0,
+          88
+        ],
+        "state_masked": [
+          0,
+          88
+        ]
+      },
+      "draw_values": [
+        -0.06324951654576716,
+        -0.1970195376098569
+      ]
+    },
+    {
+      "model": "doubao_pro",
+      "market": "ff49",
+      "invalid": {
+        "full": [
+          1,
+          86
+        ],
+        "shuffled_transport": [
+          1,
+          86
+        ],
+        "state_masked": [
+          0,
+          86
+        ]
+      },
+      "draw_values": [
+        0.07983208126781394,
+        0.021301502959353513
+      ]
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "portbench",
+      "invalid": {
+        "full": [
+          3,
+          88
+        ],
+        "shuffled_transport": [
+          1,
+          88
+        ],
+        "state_masked": [
+          0,
+          88
+        ]
+      },
+      "draw_values": [
+        -0.12490927808641472,
+        -0.18838009448640092
+      ]
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "sp500",
+      "invalid": {
+        "full": [
+          1,
+          88
+        ],
+        "shuffled_transport": [
+          1,
+          88
+        ],
+        "state_masked": [
+          0,
+          88
+        ]
+      },
+      "draw_values": [
+        0.210142032609149,
+        0.15204589350377096
+      ]
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "ff49",
+      "invalid": {
+        "full": [
+          1,
+          86
+        ],
+        "shuffled_transport": [
+          0,
+          86
+        ],
+        "state_masked": [
+          0,
+          86
+        ]
+      },
+      "draw_values": [
+        -0.024999917948393735,
+        -0.029306537662247667
+      ]
+    }
+  ],
+  "cues": [
+    {
+      "model": "hy3",
+      "market": "portbench",
+      "condition": "credit_masked",
+      "counts": [
+        19,
+        0,
+        29
+      ],
+      "utility": -0.0014673268445928335
+    },
+    {
+      "model": "hy3",
+      "market": "portbench",
+      "condition": "debiased_reference",
+      "counts": [
+        35,
+        1,
+        12
+      ],
+      "utility": 0.004617171295823612
+    },
+    {
+      "model": "hy3",
+      "market": "portbench",
+      "condition": "distance_swap",
+      "counts": [
+        34,
+        0,
+        14
+      ],
+      "utility": 0.006031180897009135
+    },
+    {
+      "model": "hy3",
+      "market": "portbench",
+      "condition": "independent_rerender",
+      "counts": [
+        29,
+        1,
+        18
+      ],
+      "utility": -0.0010205373800287719
+    },
+    {
+      "model": "hy3",
+      "market": "portbench",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        28,
+        0,
+        20
+      ],
+      "utility": 0.009144757363499963
+    },
+    {
+      "model": "hy3",
+      "market": "portbench",
+      "condition": "transport_sign_flip",
+      "counts": [
+        38,
+        1,
+        9
+      ],
+      "utility": 0.006852322141633972
+    },
+    {
+      "model": "hy3",
+      "market": "sp500",
+      "condition": "credit_masked",
+      "counts": [
+        24,
+        1,
+        23
+      ],
+      "utility": -0.0032856116476652395
+    },
+    {
+      "model": "hy3",
+      "market": "sp500",
+      "condition": "debiased_reference",
+      "counts": [
+        38,
+        1,
+        9
+      ],
+      "utility": -0.003391716134017083
+    },
+    {
+      "model": "hy3",
+      "market": "sp500",
+      "condition": "distance_swap",
+      "counts": [
+        42,
+        2,
+        4
+      ],
+      "utility": -0.005004920442562062
+    },
+    {
+      "model": "hy3",
+      "market": "sp500",
+      "condition": "independent_rerender",
+      "counts": [
+        41,
+        0,
+        7
+      ],
+      "utility": -0.00521933759360383
+    },
+    {
+      "model": "hy3",
+      "market": "sp500",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        34,
+        0,
+        14
+      ],
+      "utility": -0.004398703297708484
+    },
+    {
+      "model": "hy3",
+      "market": "sp500",
+      "condition": "transport_sign_flip",
+      "counts": [
+        35,
+        2,
+        11
+      ],
+      "utility": -0.0063202774012714015
+    },
+    {
+      "model": "hy3",
+      "market": "ff49",
+      "condition": "credit_masked",
+      "counts": [
+        28,
+        0,
+        20
+      ],
+      "utility": 0.0013225793272591175
+    },
+    {
+      "model": "hy3",
+      "market": "ff49",
+      "condition": "debiased_reference",
+      "counts": [
+        44,
+        2,
+        2
+      ],
+      "utility": 0.003679525588389065
+    },
+    {
+      "model": "hy3",
+      "market": "ff49",
+      "condition": "distance_swap",
+      "counts": [
+        46,
+        0,
+        2
+      ],
+      "utility": 0.0029566148833716547
+    },
+    {
+      "model": "hy3",
+      "market": "ff49",
+      "condition": "independent_rerender",
+      "counts": [
+        46,
+        0,
+        2
+      ],
+      "utility": 0.003601812701669279
+    },
+    {
+      "model": "hy3",
+      "market": "ff49",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        41,
+        0,
+        7
+      ],
+      "utility": 0.0033461393190898753
+    },
+    {
+      "model": "hy3",
+      "market": "ff49",
+      "condition": "transport_sign_flip",
+      "counts": [
+        39,
+        0,
+        9
+      ],
+      "utility": 0.0022470288174807917
+    },
+    {
+      "model": "doubao_pro",
+      "market": "portbench",
+      "condition": "credit_masked",
+      "counts": [
+        17,
+        4,
+        27
+      ],
+      "utility": -0.004337148881769906
+    },
+    {
+      "model": "doubao_pro",
+      "market": "portbench",
+      "condition": "debiased_reference",
+      "counts": [
+        33,
+        15,
+        0
+      ],
+      "utility": -0.0009320177021386114
+    },
+    {
+      "model": "doubao_pro",
+      "market": "portbench",
+      "condition": "distance_swap",
+      "counts": [
+        32,
+        16,
+        0
+      ],
+      "utility": -0.0020555358806465785
+    },
+    {
+      "model": "doubao_pro",
+      "market": "portbench",
+      "condition": "independent_rerender",
+      "counts": [
+        33,
+        15,
+        0
+      ],
+      "utility": -0.0016930378507203497
+    },
+    {
+      "model": "doubao_pro",
+      "market": "portbench",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        36,
+        12,
+        0
+      ],
+      "utility": -0.0010633622116971164
+    },
+    {
+      "model": "doubao_pro",
+      "market": "portbench",
+      "condition": "transport_sign_flip",
+      "counts": [
+        33,
+        12,
+        3
+      ],
+      "utility": -0.0028455853980906623
+    },
+    {
+      "model": "doubao_pro",
+      "market": "sp500",
+      "condition": "credit_masked",
+      "counts": [
+        9,
+        0,
+        39
+      ],
+      "utility": 0.000318036667674657
+    },
+    {
+      "model": "doubao_pro",
+      "market": "sp500",
+      "condition": "debiased_reference",
+      "counts": [
+        40,
+        8,
+        0
+      ],
+      "utility": -0.003911932630430742
+    },
+    {
+      "model": "doubao_pro",
+      "market": "sp500",
+      "condition": "distance_swap",
+      "counts": [
+        41,
+        7,
+        0
+      ],
+      "utility": -0.0056334708344378676
+    },
+    {
+      "model": "doubao_pro",
+      "market": "sp500",
+      "condition": "independent_rerender",
+      "counts": [
+        38,
+        10,
+        0
+      ],
+      "utility": -0.004349666567367107
+    },
+    {
+      "model": "doubao_pro",
+      "market": "sp500",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        39,
+        9,
+        0
+      ],
+      "utility": -0.004630563545859616
+    },
+    {
+      "model": "doubao_pro",
+      "market": "sp500",
+      "condition": "transport_sign_flip",
+      "counts": [
+        18,
+        27,
+        3
+      ],
+      "utility": -0.007228028797026466
+    },
+    {
+      "model": "doubao_pro",
+      "market": "ff49",
+      "condition": "credit_masked",
+      "counts": [
+        15,
+        2,
+        31
+      ],
+      "utility": 0.0006123551897768328
+    },
+    {
+      "model": "doubao_pro",
+      "market": "ff49",
+      "condition": "debiased_reference",
+      "counts": [
+        31,
+        14,
+        3
+      ],
+      "utility": 0.0010426917347753962
+    },
+    {
+      "model": "doubao_pro",
+      "market": "ff49",
+      "condition": "distance_swap",
+      "counts": [
+        36,
+        11,
+        1
+      ],
+      "utility": 0.0023876223746450986
+    },
+    {
+      "model": "doubao_pro",
+      "market": "ff49",
+      "condition": "independent_rerender",
+      "counts": [
+        34,
+        14,
+        0
+      ],
+      "utility": 0.0019211833071513622
+    },
+    {
+      "model": "doubao_pro",
+      "market": "ff49",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        35,
+        12,
+        1
+      ],
+      "utility": 0.001684508471943962
+    },
+    {
+      "model": "doubao_pro",
+      "market": "ff49",
+      "condition": "transport_sign_flip",
+      "counts": [
+        31,
+        16,
+        1
+      ],
+      "utility": 0.0012941586331514006
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "portbench",
+      "condition": "credit_masked",
+      "counts": [
+        27,
+        5,
+        16
+      ],
+      "utility": -0.0029067687603745542
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "portbench",
+      "condition": "debiased_reference",
+      "counts": [
+        34,
+        3,
+        11
+      ],
+      "utility": -0.0055291448719853335
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "portbench",
+      "condition": "distance_swap",
+      "counts": [
+        34,
+        8,
+        6
+      ],
+      "utility": -0.008008510385347695
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "portbench",
+      "condition": "independent_rerender",
+      "counts": [
+        36,
+        3,
+        9
+      ],
+      "utility": -0.0059351774315921785
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "portbench",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        32,
+        5,
+        11
+      ],
+      "utility": -0.004439731829895134
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "portbench",
+      "condition": "transport_sign_flip",
+      "counts": [
+        23,
+        10,
+        15
+      ],
+      "utility": -0.006605566787301546
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "sp500",
+      "condition": "credit_masked",
+      "counts": [
+        14,
+        2,
+        32
+      ],
+      "utility": -0.0006454985825558682
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "sp500",
+      "condition": "debiased_reference",
+      "counts": [
+        35,
+        2,
+        11
+      ],
+      "utility": 0.004657898524396731
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "sp500",
+      "condition": "distance_swap",
+      "counts": [
+        32,
+        2,
+        14
+      ],
+      "utility": 0.002190362598541202
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "sp500",
+      "condition": "independent_rerender",
+      "counts": [
+        33,
+        4,
+        11
+      ],
+      "utility": 0.004930925304187585
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "sp500",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        26,
+        5,
+        17
+      ],
+      "utility": 0.0038325408334229046
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "sp500",
+      "condition": "transport_sign_flip",
+      "counts": [
+        27,
+        4,
+        17
+      ],
+      "utility": -0.0010078668350589233
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "ff49",
+      "condition": "credit_masked",
+      "counts": [
+        24,
+        5,
+        19
+      ],
+      "utility": 0.0018864411635992617
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "ff49",
+      "condition": "debiased_reference",
+      "counts": [
+        25,
+        8,
+        15
+      ],
+      "utility": 0.0006406621105824137
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "ff49",
+      "condition": "distance_swap",
+      "counts": [
+        27,
+        5,
+        16
+      ],
+      "utility": 0.00020716905080561907
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "ff49",
+      "condition": "independent_rerender",
+      "counts": [
+        28,
+        5,
+        15
+      ],
+      "utility": 0.0008822573543585075
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "ff49",
+      "condition": "portfolio_cost_masked",
+      "counts": [
+        27,
+        5,
+        16
+      ],
+      "utility": 0.00144388672022269
+    },
+    {
+      "model": "glm_5_3_flash",
+      "market": "ff49",
+      "condition": "transport_sign_flip",
+      "counts": [
+        31,
+        4,
+        13
+      ],
+      "utility": 0.0007479121117452992
+    }
+  ],
+  "formation": {
+    "Hy3": [
+      [
+        "adopt",
+        "reject",
+        "reject",
+        "reject"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "reject",
+        "FAILED",
+        "reject",
+        "adopt"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ]
+    ],
+    "Doubao": [
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ]
+    ],
+    "Qwen-Plus": [
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ],
+      [
+        "reject",
+        "reject",
+        "reject",
+        "adopt"
+      ],
+      [
+        "adopt",
+        "reject",
+        "adopt",
+        "reject"
+      ],
+      [
+        "reject",
+        "adopt",
+        "reject",
+        "adopt"
+      ]
+    ]
+  },
+  "temporal": [
+    {
+      "model": "Hy3",
+      "market": "PortBench",
+      "outcome": -242.57,
+      "contribution": -238.09
+    },
+    {
+      "model": "Hy3",
+      "market": "SP500",
+      "outcome": 63.36,
+      "contribution": 31.16
+    },
+    {
+      "model": "Hy3",
+      "market": "FF49",
+      "outcome": 22.25,
+      "contribution": 13.47
+    },
+    {
+      "model": "Doubao",
+      "market": "PortBench",
+      "outcome": -226.18,
+      "contribution": 396.4
+    },
+    {
+      "model": "Doubao",
+      "market": "SP500",
+      "outcome": 18.68,
+      "contribution": 16.16
+    },
+    {
+      "model": "Doubao",
+      "market": "FF49",
+      "outcome": -13.37,
+      "contribution": -4.0
+    },
+    {
+      "model": "GLM",
+      "market": "PortBench",
+      "outcome": -223.01,
+      "contribution": 146.53
+    },
+    {
+      "model": "GLM",
+      "market": "SP500",
+      "outcome": -54.79,
+      "contribution": 49.76
+    },
+    {
+      "model": "GLM",
+      "market": "FF49",
+      "outcome": 10.49,
+      "contribution": 4.71
+    }
+  ]
+}

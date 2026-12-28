@@ -1,0 +1,482 @@
+"""Render manuscript Figures 8–14 from the frozen supplementary result snapshot."""
+
+import json
+
+import matplotlib
+
+from experience_mirage.config.base import OUTPUT as OUTPUT_DIR
+from experience_mirage.config.base import RESULTS
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch, Rectangle
+
+from .base import export_plot
+
+OUTPUT = OUTPUT_DIR / "figures"
+MODELS = {"hy3": "Hy3", "doubao_pro": "Doubao", "glm_5_3_flash": "GLM"}
+MARKETS = {"portbench": "PortBench", "sp500": "SP500", "ff49": "FF49"}
+ARMS = {
+    "debiased_reference": "Reference",
+    "independent_rerender": "Rerender",
+    "distance_swap": "Swap distance",
+    "credit_masked": "Mask credit",
+    "portfolio_cost_masked": "Mask holdings/cost",
+    "transport_sign_flip": "Reverse sign",
+}
+INK, MUTED, GRID = "#172633", "#465767", "#BDC8CF"
+BLUE, CORAL, GRAY = "#245F83", "#AC442B", "#82919B"
+PALE_BLUE, PALE_CORAL = "#A2BAC8", "#D28C66"
+MARKS = ["o", "s", "^"]
+
+
+def style():
+    plt.rcParams.update(
+        {
+            "font.family": "Arial",
+            "font.size": 7.4,
+            "text.color": INK,
+            "axes.edgecolor": MUTED,
+            "axes.labelsize": 7.6,
+            "axes.labelcolor": INK,
+            "axes.linewidth": 0.55,
+            "xtick.color": INK,
+            "ytick.color": INK,
+            "xtick.labelsize": 7.1,
+            "ytick.labelsize": 7.1,
+            "xtick.major.width": 0.55,
+            "ytick.major.width": 0.55,
+            "xtick.major.size": 2,
+            "ytick.major.size": 2,
+            "xtick.major.pad": 2,
+            "ytick.major.pad": 2,
+            "pdf.fonttype": 42,
+            "svg.fonttype": "none",
+        }
+    )
+
+
+def axis(ax, direction):
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.grid(axis=direction, color=GRID, lw=0.42, ls=(0, (1, 3)))
+    ax.set_axisbelow(True)
+
+
+def below(fig, ax, text, y, size=8.4):
+    box = ax.get_position()
+    fig.text((box.x0 + box.x1) / 2, y, text, ha="center", va="bottom", fontsize=size)
+
+
+def legend(fig, handles, x, y, columns):
+    fig.legend(
+        handles=handles,
+        loc="center",
+        bbox_to_anchor=(x, y),
+        ncol=columns,
+        fontsize=7.1,
+        frameon=False,
+        columnspacing=0.9,
+        handlelength=1.12,
+        handletextpad=0.3,
+        borderaxespad=0,
+    )
+
+
+def symbol(label, color, mark):
+    return Line2D(
+        [],
+        [],
+        marker=mark,
+        color=color,
+        markerfacecolor="white",
+        linestyle="none",
+        markersize=4,
+        markeredgewidth=0.8,
+        label=label,
+    )
+
+
+def historical(data):
+    fig = plt.figure(figsize=(6.38, 2.20))
+    a = fig.add_axes([0.072, 0.29, 0.415, 0.60])
+    b = fig.add_axes([0.578, 0.29, 0.405, 0.60])
+    rows = data["thresholds"]
+    n = np.array([r["n"] for r in rows])
+    totals = np.array([r["rate"] * 100 for r in rows])
+    bounds = np.array([np.multiply(r["interval"], 100) for r in rows]).T
+
+    # Stack each misclassification as a fraction of all qualifying trades.
+    bottom = np.zeros(len(rows))
+    for key, fill in [("false_success", PALE_CORAL), ("false_failure", PALE_BLUE)]:
+        counts = np.array([r[key] for r in rows])
+        height = 100 * counts / n
+        a.bar(range(4), height, bottom=bottom, width=0.58, facecolor=fill, edgecolor=INK, lw=0.55)
+        for x, (base, h, count) in enumerate(zip(bottom, height, counts)):
+            a.text(x, base + h / 2, str(count), va="center", ha="center", fontsize=7)
+        bottom += height
+    np.testing.assert_allclose(bottom, totals)
+    a.errorbar(
+        np.arange(4) + 0.20,
+        totals,
+        yerr=[totals - bounds[0], bounds[1] - totals],
+        fmt="none",
+        color=INK,
+        lw=0.8,
+        capsize=2.4,
+        capthick=0.8,
+    )
+    a.set(
+        xlim=(-0.65, 3.65),
+        ylim=(0, 86),
+        yticks=[0, 20, 40, 60, 80],
+        xticks=range(4),
+        xticklabels=[f"{r['threshold_bp']} bp\n({r['n']})" for r in rows],
+        ylabel="Opposite signs (%)",
+    )
+    axis(a, "y")
+    legend(
+        fig,
+        [
+            Patch(fc=PALE_CORAL, ec=INK, lw=0.5, label="False success"),
+            Patch(fc=PALE_BLUE, ec=INK, lw=0.5, label="False failure"),
+        ],
+        0.27,
+        0.955,
+        2,
+    )
+
+    # Keep the rolling nonzero-sign denominator explicit for each point.
+    lookup = {(r["dataset"], r["model_id"]): r for r in data["reversals"]}
+    for index, (model, mark, color) in enumerate(zip(MODELS, MARKS, [BLUE, CORAL, MUTED])):
+        for j, market in enumerate(MARKETS):
+            r = lookup[market, model]
+            y = j + (index - 1) * 0.24
+            value = 100 * r["reversals"] / r["compared_decisions"]
+            b.hlines(y, 0, value, color=color, linewidth=0.7, alpha=0.5)
+            b.plot(value, y, mark, ms=4, mfc="white", mec=color, mew=0.8)
+            b.annotate(
+                f"{r['reversals']}/{r['compared_decisions']}",
+                (value, y),
+                xytext=(4, 0),
+                textcoords="offset points",
+                va="center",
+                fontsize=6.8,
+            )
+    b.set(
+        xlim=(0, 69),
+        xticks=[0, 20, 40, 60],
+        yticks=range(3),
+        yticklabels=list(MARKETS.values()),
+        ylim=(2.49, -0.49),
+        xlabel="Disagreement (%)",
+    )
+    b.tick_params(axis="y", length=0)
+    axis(b, "x")
+    legend(
+        fig,
+        [
+            symbol(name, color, mark)
+            for name, color, mark in zip(MODELS.values(), [BLUE, CORAL, MUTED], MARKS)
+        ],
+        0.78,
+        0.955,
+        3,
+    )
+    below(fig, a, "(a)  PortBench threshold sensitivity", 0.026)
+    below(fig, b, "(b)  Rolling portfolio decisions", 0.026)
+    return fig
+
+
+def formation(data):
+    fig = plt.figure(figsize=(3.0, 2.76))
+    a = fig.add_axes([0.195, 0.605, 0.77, 0.308])
+    b = fig.add_axes([0.195, 0.186, 0.77, 0.232])
+    names = list(data["formation"])
+    for model, name in enumerate(names):
+        cases = data["formation"][name]
+        # The four quadrants reproduce the two-by-two intervention for every case.
+        for i, case in enumerate(cases):
+            for channel, status in enumerate(case):
+                y, x = divmod(channel, 2)
+                pos = (i + (x - 1) * 0.35, model + (y - 1) * 0.35)
+                fill = {"adopt": BLUE, "reject": "#EDF0F1", "FAILED": PALE_CORAL}[status]
+                a.add_patch(Rectangle(pos, 0.34, 0.34, facecolor=fill, edgecolor=MUTED, lw=0.35))
+                if status == "FAILED":
+                    a.plot(pos[0] + 0.17, pos[1] + 0.17, "x", ms=2.7, mew=0.55, color=INK)
+        valid = np.array([c for c in cases if "FAILED" not in c])
+        total = 2 * len(valid)
+        counts = [
+            np.count_nonzero(valid[:, [0, 1]] != valid[:, [2, 3]]),
+            np.count_nonzero(valid[:, [0, 2]] != valid[:, [1, 3]]),
+        ]
+        # Juxtapose switches at each stage over the same complete paired cases.
+        values = 100 * np.array(counts) / total
+        b.plot(values, [model] * 2, color=GRID, lw=1.25)
+        for i, (value, count, mark, color) in enumerate(
+            zip(values, counts, ["o", "D"], [BLUE, CORAL])
+        ):
+            b.plot(value, model, mark, ms=3.8, mfc="white", mec=color, mew=0.85)
+            b.annotate(
+                f"{count}/{total}",
+                (value, model),
+                xytext=(4 if i == 0 else -4, 3.4),
+                textcoords="offset points",
+                va="center",
+                ha="left" if i == 0 else "right",
+                color=color,
+                fontsize=6.9,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.06},
+            )
+    a.set(xlim=(-0.55, 7.55), ylim=(2.5, -0.5), xticks=range(8), yticks=range(3), yticklabels=names)
+    a.tick_params(length=0)
+    a.spines[:].set_visible(False)
+    legend(
+        fig,
+        [
+            Patch(fc=BLUE, label="Adopt"),
+            Patch(fc="#EDF0F1", ec=MUTED, lw=0.45, label="Reject"),
+            Patch(fc=PALE_CORAL, hatch="xx", ec=MUTED, lw=0.4, label="Invalid"),
+        ],
+        0.56,
+        0.964,
+        3,
+    )
+    b.set(
+        xlim=(-5, 105),
+        ylim=(2.4, -0.4),
+        xticks=[0, 25, 50, 75, 100],
+        yticks=range(3),
+        yticklabels=names,
+    )
+    b.tick_params(axis="y", length=0)
+    axis(b, "x")
+    below(fig, a, "(a)  Decisions in eight source cases", 0.493)
+    below(fig, b, "(b)  Paired switch rate (%)", 0.013)
+    legend(fig, [symbol("Formation", BLUE, "o"), symbol("Reuse", CORAL, "D")], 0.60, 0.445, 2)
+    return fig
+
+
+def temporal(data):
+    fig = plt.figure(figsize=(3.0, 2.05))
+    model_marks = dict(zip(MODELS.values(), MARKS))
+    market_colors = {"PortBench": CORAL, "SP500": BLUE, "FF49": MUTED}
+    positions = [(0.152, 0.275, 0.350, 0.53), (0.628, 0.275, 0.35, 0.53)]
+    for j, (x, y, w, h) in enumerate(positions):
+        ax = fig.add_axes([x, y, w, h])
+        ticks, limits = ([-250, 0, 250], (-280, 430)) if j == 0 else ([-50, 0, 50], (-65, 70))
+        for r in data["temporal"]:
+            # Use a finer linear scale for the six stock-market settings.
+            if (r["market"] == "PortBench") != (j == 0):
+                continue
+            c = market_colors[r["market"]]
+            ax.scatter(
+                r["outcome"],
+                r["contribution"],
+                s=18,
+                marker=model_marks[r["model"]],
+                facecolor=c if r["market"] != "FF49" else "white",
+                edgecolor=c,
+                lw=0.85,
+                zorder=4,
+            )
+        ax.plot(limits, limits, ls=(0, (3, 2)), color=GRAY, lw=0.6)
+        ax.axhline(0, color=GRAY, lw=0.55)
+        ax.axvline(0, color=GRAY, lw=0.55)
+        ax.set(xlim=limits, ylim=limits, xticks=ticks, yticks=ticks, aspect="equal")
+        ax.tick_params(labelsize=6.65)
+        if j == 0:
+            ax.set_ylabel("Contribution (pp)", labelpad=1)
+        below(fig, ax, ["(a)  PortBench", "(b)  SP500 / FF49"][j], 0.021, 8.2)
+    fig.text(0.566, 0.163, "Outcome feedback (pp)", ha="center", fontsize=7.4)
+    legend(fig, [symbol(n, INK, m) for n, m in model_marks.items()], 0.55, 0.946, 3)
+    legend(
+        fig,
+        [
+            Patch(fc=CORAL, label="PortBench"),
+            Patch(fc=BLUE, label="SP500"),
+            Patch(fc="white", ec=MUTED, lw=0.6, label="FF49"),
+        ],
+        0.53,
+        0.853,
+        3,
+    )
+    return fig
+
+
+def draws_and_failures(data):
+    fig = plt.figure(figsize=(6.38, 2.16))
+    a = fig.add_axes([0.081, 0.248, 0.265, 0.60])
+    b = fig.add_axes([0.472, 0.242, 0.50, 0.66])
+    by_unit = {(r["market"], r["model"]): r for r in data["draws"]}
+    field_colors = [CORAL, BLUE, MUTED]
+    for j, (market, color) in enumerate(zip(MARKETS, field_colors)):
+        for i, (model, mark) in enumerate(zip(MODELS, MARKS)):
+            r = by_unit[market, model]
+            x, y = np.array(r["draw_values"]) * 100
+            a.scatter(
+                x,
+                y,
+                marker=mark,
+                s=19,
+                facecolor="white" if j == 2 else color,
+                edgecolor=color,
+                lw=0.85,
+                zorder=4,
+            )
+            # Put all three counts beside the corresponding draw comparison.
+            for c, arm in enumerate(("full", "shuffled_transport", "state_masked")):
+                n, den = r["invalid"][arm]
+                row = j * 3 + i
+                b.barh(row, n / den * 100, left=c * 28, height=0.66, color="#AEC6D5", ec="none")
+                b.text(c * 28 + 0.6, row, f"{n}/{den}", ha="left", va="center", fontsize=7.1)
+    limits = (-49, 49)
+    a.plot(limits, limits, color=MUTED, ls=(0, (3, 2)), lw=0.7)
+    a.axhline(0, color=GRAY, lw=0.55)
+    a.axvline(0, color=GRAY, lw=0.55)
+    a.set(
+        xlim=limits,
+        ylim=limits,
+        xticks=[-40, 0, 40],
+        yticks=[-40, 0, 40],
+        aspect="equal",
+        xlabel="Draw 1 (pp)",
+        ylabel="Draw 2 (pp)",
+    )
+    b.set(
+        xlim=(-18, 80),
+        ylim=(8.55, -0.6),
+        xticks=[8, 36, 64],
+        xticklabels=["Full", "Shuffled", "Masked"],
+        yticks=range(9),
+        yticklabels=[],
+    )
+    for j, market in enumerate(MARKETS.values()):
+        b.text(-18.5, j * 3 + 1, market, ha="right", va="center", fontsize=7.35)
+        for i, model in enumerate(MODELS.values()):
+            b.text(-2, j * 3 + i, model, ha="right", va="center", fontsize=7)
+    for y in (2.5, 5.5):
+        b.axhline(y, color=GRID, lw=0.45)
+    b.tick_params(length=0)
+    b.spines[:].set_visible(False)
+    for v in [0, 28, 56]:
+        b.vlines(v, -0.36, 8.36, color=GRID, lw=0.45, zorder=0)
+    legend(fig, [symbol(n, INK, m) for n, m in zip(MODELS.values(), MARKS)], 0.22, 0.964, 3)
+    legend(
+        fig,
+        [
+            Patch(fc=color, ec=color, label=n) if j < 2 else Patch(fc="white", ec=color, label=n)
+            for j, (n, color) in enumerate(zip(MARKETS.values(), field_colors))
+        ],
+        0.22,
+        0.879,
+        3,
+    )
+    below(fig, a, "(a)  Two draws vs. no memory", 0.011)
+    below(fig, b, "(b)  Invalid selections / attempts", 0.011)
+    return fig
+
+
+def cues(data, model):
+    fig = plt.figure(figsize=(3.00, 3.39))
+    left = fig.add_axes([0.295, 0.162, 0.268, 0.80])
+    right = fig.add_axes([0.650, 0.162, 0.331, 0.80])
+    records = {(r["market"], r["condition"]): r for r in data["cues"] if r["model"] == model}
+    ticks, labels = [], []
+    for g, market in enumerate(MARKETS):
+        offset = g * 7.8
+        start = offset + 0.7
+        ref = records[market, "debiased_reference"]["utility"] * 10000
+        # The vertical reference segment uses the same original evidence condition within a market.
+        right.vlines(ref, start - 0.42, start + 5.42, color=GRAY, lw=0.65, ls=(0, (2, 2)))
+        left.text(
+            -40,
+            offset - 0.12,
+            MARKETS[market],
+            ha="right",
+            va="center",
+            weight="bold",
+            fontsize=7.2,
+        )
+        for i, arm in enumerate(ARMS):
+            row = records[market, arm]
+            apply, invert, ignore = row["counts"]
+            assert apply + invert + ignore == 48
+            y = start + i
+            ticks.append(y)
+            labels.append(ARMS[arm])
+            # Two opposing counts expose departures from apply, which is the remaining action.
+            for count, sign, fill in [(invert, -1, PALE_CORAL), (ignore, 1, PALE_BLUE)]:
+                left.barh(y, sign * count, height=0.60, color=fill, ec="none")
+                left.annotate(
+                    str(count),
+                    (sign * count, y),
+                    xytext=(sign * 1.3, 0),
+                    textcoords="offset points",
+                    ha="left" if sign == 1 else "right",
+                    va="center",
+                    fontsize=6.5,
+                    color=INK,
+                )
+            v = row["utility"] * 10000
+            right.hlines(y, min(ref, v), max(ref, v), color="#AFB9BF", lw=0.85, zorder=1)
+            right.plot(
+                v,
+                y,
+                "D" if i == 0 else "o",
+                mfc=BLUE if i == 0 else "white",
+                mec=BLUE,
+                ms=3.2,
+                mew=0.75,
+                zorder=2,
+            )
+            on_right = v >= ref and v < 80
+            right.annotate(
+                f"{v:+.1f}",
+                (v, y),
+                xytext=(2.8 if on_right else -2.8, 0),
+                ha="left" if on_right else "right",
+                va="center",
+                textcoords="offset points",
+                fontsize=6.65,
+                color=INK,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.08},
+            )
+    left.axvline(0, color=MUTED, lw=0.55)
+    right.axvline(0, color=MUTED, lw=0.55, zorder=0)
+    left.set(
+        xlim=(-41, 50),
+        xticks=[-24, 0, 24],
+        xticklabels=["24", "0", "24"],
+        yticks=ticks,
+        yticklabels=labels,
+    )
+    right.set(xlim=(-145, 150), xticks=[-100, 0, 100], yticks=[])
+    for ax in [left, right]:
+        ax.set_ylim(22.25, -0.56)
+        ax.tick_params(axis="y", length=0, labelsize=6.7)
+        axis(ax, "x")
+        ax.spines["left"].set_visible(False)
+    left.set_xlabel("Invert  ←   →  Ignore", fontsize=7.0)
+    right.set_xlabel("bp / month", fontsize=7.0)
+    below(fig, left, "(a)  Choices", 0.013, 8.2)
+    below(fig, right, "(b)  Local utility", 0.013, 8.2)
+    return fig
+
+
+def main():
+    style()
+    data = json.loads((RESULTS / "figures" / "supplementary.json").read_text(encoding="utf-8"))
+    figures = {
+        "historical-audits": historical(data),
+        "formation-reuse-feedback": formation(data),
+        "temporal-retrieval-feedback": temporal(data),
+        "draws-and-failures": draws_and_failures(data),
+    }
+    figures.update({f"cue-{m}": cues(data, m) for m in MODELS})
+    previews = OUTPUT / "previews"
+    previews.mkdir(exist_ok=True, parents=True)
+    for name, fig in figures.items():
+        export_plot(fig, OUTPUT, name, dpi=220)
+        plt.close(fig)
