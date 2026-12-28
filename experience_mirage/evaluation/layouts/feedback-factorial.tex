@@ -1,6 +1,7 @@
 \begin{table*}[!t]
 \centering\footnotesize
 \setlength{\tabcolsep}{2pt}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llccccc}
 \toprule
 LLM & Market & \makecell{Reference\\$\lambda=0$} & \makecell{Reference\\$\lambda=3$} & \makecell{Risk penalty\\absolute} & \makecell{Risk penalty\\relative} & Interaction \\
@@ -18,6 +19,7 @@ Doubao & \texttt{SP500} & @@ \\
 Doubao & \texttt{FF49} & @@ \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \caption{Factorial feedback effects in bp per target month, with ordinary 95\% stationary-block bootstrap intervals. Reference effects subtract absolute-feedback utility from relative-feedback utility at fixed $\lambda$; risk effects subtract $\lambda=0$ from $\lambda=3$. The interaction is the reference effect at $\lambda=3$ minus that at $\lambda=0$. Multiplicity-adjusted intervals for the primary reference comparison appear in Table~\ref{tab:reference-subtraction}.}
 \label{tab:feedback-factorial}
 \end{table*}
