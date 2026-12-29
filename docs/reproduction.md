@@ -46,11 +46,11 @@ The second command writes PDFs to `outputs/figures/`. The overview is the suppli
 | 7 | `historical-audits` | Historical trade comparisons |
 | 8 | `formation-reuse-feedback` | Crossed feedback cases |
 | 9 | `temporal-retrieval-feedback` | Earlier retrieval window |
-| 10 | `draws-and-failures` | Repetitions and invalid responses |
+| 10 | `draws-and-failures` | Return differences across draws, choice shares and invalid responses |
 | 11–13 | `cue-hy3`, `cue-doubao_pro`, `cue-glm_5_3_flash` | Model-specific cue responses |
 | 14 | `cue-choice-changes` | Choice transitions |
 | 15 | `gap-cases` | Individual cases |
 
-To redraw the supplied overview with Comic Sans MS installed, run `python -m experience_mirage.visualization.overview`. Its two examples are illustrative. Figures 3, 5 and 6 use the released controlled decisions, paired portfolio paths, selection outcomes and reasoning records.
+To redraw the supplied overview with Comic Sans MS installed, run `python -m experience_mirage.visualization.overview`. Its two examples are illustrative. Figures 3, 5 and 6 use the released controlled decisions, paired portfolio paths, selection outcomes and reasoning records. Figure 10 pools settled choices from both draws in the [selection paths](../results/reuse/paths/). The [invalid counts](../results/figures/supplementary.json) are subtracted from executed ignore counts to separate invalid responses from valid ignore choices.
 
 See [plot inputs](../results/figures/) and [rendering code](../experience_mirage/visualization/). The source data for each analysis are read locally. The release excludes raw vendor price panels, credentials, service logs and private review correspondence.

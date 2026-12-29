@@ -1,6 +1,7 @@
 """Render manuscript Figures 7–13 from the frozen supplementary result snapshot."""
 
 import json
+from collections import Counter
 
 import matplotlib
 
@@ -14,6 +15,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch, Rectangle
 
 from .base import export_plot
+from .main_comparisons import read_gz
 
 OUTPUT = OUTPUT_DIR / "figures"
 MODELS = {"hy3": "Hy3", "doubao_pro": "Doubao", "glm_5_3_flash": "GLM"}
@@ -304,76 +306,97 @@ def temporal(data):
     return fig
 
 
+def _selection_counts(unit):
+    # Pool the same two draws used for the archived invalid counts.
+    model, market = unit["model"], unit["market"]
+    actions = {arm: Counter() for arm in unit["invalid"]}
+    for draw in (1, 2):
+        for month in read_gz(f"reuse/paths/{model}/{market}-{draw}.jsonl.gz"):
+            if month["status"] == "settled":
+                for arm, counts in actions.items():
+                    counts[month["local_controls"][arm]["choice"]["action"]] += 1
+
+    # Invalid outputs were executed as ignore. Separate them from valid ignore choices.
+    for arm, counts in actions.items():
+        invalid, calls = unit["invalid"][arm]
+        assert sum(counts.values()) == calls and counts["ignore"] >= invalid
+        counts["ignore"] -= invalid
+        counts["invalid"] = invalid
+    return actions
+
+
 def draws_and_failures(data):
-    fig = plt.figure(figsize=(6.38, 2.16))
-    a = fig.add_axes([0.081, 0.248, 0.265, 0.60])
-    b = fig.add_axes([0.472, 0.242, 0.50, 0.66])
+    # Keep the same model and market on each row across both panels.
+    fig = plt.figure(figsize=(6.38, 2.05))
+    a = fig.add_axes([0.166, 0.207, 0.242, 0.66])
+    arms = {"full": "Full", "shuffled_transport": "Shuffled", "state_masked": "Masked"}
+    axes = [fig.add_axes([0.45 + 0.19 * i, 0.207, 0.13, 0.66]) for i in range(len(arms))]
     by_unit = {(r["market"], r["model"]): r for r in data["draws"]}
-    field_colors = MARKET_COLORS.values()
-    for j, (market, color) in enumerate(zip(MARKETS, field_colors)):
-        for i, (model, mark) in enumerate(zip(MODELS, MARKS)):
-            r = by_unit[market, model]
-            x, y = np.array(r["draw_values"]) * 100
-            a.scatter(
-                x,
-                y,
-                marker=mark,
-                s=19,
-                facecolor="white" if j == 2 else color,
-                edgecolor=color,
-                lw=0.85,
-                zorder=4,
-            )
-            # Put all three counts beside the corresponding draw comparison.
-            for c, arm in enumerate(("full", "shuffled_transport", "state_masked")):
-                n, den = r["invalid"][arm]
-                row = j * 3 + i
-                b.barh(row, n / den * 100, left=c * 28, height=0.66, color="#ABCDF4", ec="none")
-                b.text(c * 28 + 0.6, row, f"{n}/{den}", ha="left", va="center", fontsize=7.1)
-    limits = (-49, 49)
-    a.plot(limits, limits, color=GRAY, ls=(0, (3, 2)), lw=0.7)
-    a.axhline(0, color=GRAY, lw=0.55)
-    a.axvline(0, color=GRAY, lw=0.55)
-    a.set(
-        xlim=limits,
-        ylim=limits,
-        xticks=[-40, 0, 40],
-        yticks=[-40, 0, 40],
-        aspect="equal",
-        xlabel="Draw 1 (pp)",
-        ylabel="Draw 2 (pp)",
-    )
-    b.set(
-        xlim=(-18, 80),
-        ylim=(8.55, -0.6),
-        xticks=[8, 36, 64],
-        xticklabels=["Full", "Shuffled", "Masked"],
-        yticks=range(9),
-        yticklabels=[],
-    )
-    for j, market in enumerate(MARKETS.values()):
-        b.text(-18.5, j * 3 + 1, market, ha="right", va="center", fontsize=7.35)
-        for i, model in enumerate(MODELS.values()):
-            b.text(-2, j * 3 + i, model, ha="right", va="center", fontsize=7)
+    colors = {"apply": DARK, "invert": "#8FA5BD", "ignore": "#E0E7EF", "invalid": BLUE}
+
+    # The small vertical offsets keep nearly coincident draws visible.
+    for i, (model, label) in enumerate(MODELS.items()):
+        a.text(-87, i * 3 + 1, label, fontsize=7.25, ha="right", va="center", weight="bold")
+        for j, (market, name) in enumerate(MARKETS.items()):
+            row = i * 3 + j
+            unit = by_unit[market, model]
+            a.text(-52, row, name, ha="right", va="center", fontsize=7.05)
+            x, y = np.array(unit["draw_values"]) * 100
+            a.plot([x, y], [row - 0.19, row + 0.19], color=GRAY, lw=1.15)
+            a.plot(x, row - 0.19, "o", ms=3.8, mfc="white", mec=DARK, mew=0.85)
+            a.plot(y, row + 0.19, "o", ms=4.25, mfc=BLUE, mec="white", mew=0.35)
+
+            # The rightmost segment and its label use all attempted calls as the denominator.
+            counts = _selection_counts(unit)
+            for ax, arm in zip(axes, arms):
+                invalid, calls = unit["invalid"][arm]
+                left = 0
+                for action, color in colors.items():
+                    width = 100 * counts[arm][action] / calls
+                    ax.barh(row, width, left=left, height=0.67, color=color, lw=0)
+                    left += width
+                ax.text(
+                    118,
+                    row,
+                    str(invalid),
+                    ha="right",
+                    va="center",
+                    color=BLUE if invalid else MUTED,
+                    fontsize=6.9,
+                )
+                ax.text(118, row, f"/{calls}", va="center", color=MUTED, fontsize=6.9)
+
+    # Draw group boundaries through the shared labels and both panels.
+    for ax in [a, *axes]:
+        ax.set(ylim=(8.5, -0.5), yticks=[])
+        ax.spines[["left", "right", "top"]].set_visible(False)
     for y in (2.5, 5.5):
-        b.axhline(y, color=GRID, lw=0.45)
-    b.tick_params(length=0)
-    b.spines[:].set_visible(False)
-    for v in [0, 28, 56]:
-        b.vlines(v, -0.36, 8.36, color=GRID, lw=0.45, zorder=0)
-    legend(fig, [symbol(n, INK, m) for n, m in zip(MODELS.values(), MARKS)], 0.22, 0.964, 3)
+        a.axhline(y, xmin=-0.68, xmax=3.46, color=GRID, lw=0.55, clip_on=False)
+    a.set(xlim=(-48, 48), xticks=[-40, -20, 0, 20, 40])
+    a.set_title("Full vs. no memory", fontsize=7.5, pad=2.5)
+    a.grid(axis="x", color=GRID, lw=0.42, ls=(0, (2, 2)))
+    a.set_axisbelow(True)
+    a.axvline(0, color=GRAY, lw=0.75, zorder=1)
+    for ax, title in zip(axes, arms.values()):
+        ax.set(xlim=(0, 100), xticks=[0, 50, 100], xticklabels=["0", "50", "100%"])
+        ax.set_title(title, fontsize=7.5, pad=2.5)
     legend(
         fig,
         [
-            Patch(fc=color, ec=color, label=n) if j < 2 else Patch(fc="white", ec=color, label=n)
-            for j, (n, color) in enumerate(zip(MARKETS.values(), field_colors))
+            symbol("Draw 1", DARK, "o"),
+            Line2D([], [], marker="o", color=BLUE, ls="none", ms=4, label="Draw 2"),
         ],
-        0.22,
-        0.879,
-        3,
+        0.287,
+        0.968,
+        2,
     )
-    below(fig, a, "(a)  Two draws vs. no memory", 0.011)
-    below(fig, b, "(b)  Invalid selections / attempts", 0.011)
+    labels = ["Apply", "Invert", "Ignore", "Invalid (n/N)"]
+    handles = [Patch(fc=color, label=name) for color, name in zip(colors.values(), labels)]
+    legend(fig, handles, 0.72, 0.968, 4)
+    below(fig, a, "(a)  Cumulative return difference (pp)", 0.01)
+    fig.text(
+        0.72, 0.01, "(b)  Choices and invalid outputs", ha="center", va="bottom", fontsize=8.4
+    )
     return fig
 
 
