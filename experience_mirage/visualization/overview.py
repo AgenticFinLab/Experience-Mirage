@@ -223,8 +223,6 @@ class Illustration:
 
     def draw(self, data):
         self.text(500, 24, "Experience Mirage", 43)
-        for a, b in [(11, 270), (730, 989)]:
-            self.line([(a, 26), (b, 26)], "#A1ADBD", 2)
         self.panel(85, 339, "(a) Memory formation:", "misleading lessons", RED, ROSE, "#F3C6C5")
         old = data["evaluation"]
         self.note(56, 163)
