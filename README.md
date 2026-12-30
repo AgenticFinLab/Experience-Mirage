@@ -8,7 +8,7 @@ Contact [Sijia Chen](mailto:sijiachen@hkust-gz.edu.cn)
 
 A portfolio can make money even when the latest rebalance earned less than leaving the holdings alone. An agent that stores the trade as a success may learn the wrong lesson. Even a trade that beat its reference can hurt the portfolio when reused. We study both problems across six memory methods, three market panels and three main language models.
 
-[Study overview (Figure 1)](docs/figures/financial-memory-gaps.pdf) · [Figure and table index](docs/reproduction.md) · [Experiments](docs/experiments.md) · [Data](docs/datasets.md)
+[arXiv:2612.45911](https://arxiv.org/abs/2612.45911) · [Citation](#citation) · [Study overview (Figure 1)](docs/figures/financial-memory-gaps.pdf) · [Figure and table index](docs/reproduction.md) · [Experiments](docs/experiments.md) · [Data](docs/datasets.md)
 
 ## Reproduce the results
 
@@ -46,6 +46,20 @@ See [installation](docs/installation.md) and [protocols and commands](docs/exper
 | [tests](tests/) | Offline checks of assignment counts, scoring and trading semantics |
 
 ## Citation
+
+If you use this code or the released results, please cite our paper.
+
+~~~bibtex
+@misc{zhao2026experiencemirage,
+  title         = {Real Returns, Misleading Lessons: {Experience Mirage} in Financial {LLM} Agents},
+  author        = {Zhao, Yuxuan and Chen, Sijia},
+  year          = {2026},
+  eprint        = {2612.45911},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.45911}
+}
+~~~
 
 ## Acknowledgments and license
 
