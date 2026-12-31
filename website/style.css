@@ -41,7 +41,16 @@ h1 em { color: var(--blue); }
 h1 span { display: block; font-size: .65em; line-height: 1.2; letter-spacing: -.027em; margin-top: .24em; }
 .authors { margin: 22px 0 2px; font-size: 20px; color: var(--ink); font-weight: 600; }
 .authors span { padding: 0 12px; color: #7c90ad; }
-.affiliation { margin: 0; font-size: 16px; text-wrap: balance; }
+.affiliation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 6px 0 0;
+  font-size: 16px;
+  text-wrap: balance;
+}
+.affiliation img { mix-blend-mode: darken; }
 .links { gap: 12px; justify-content: center; margin-top: 22px; }
 .links a, button {
   background: white;
