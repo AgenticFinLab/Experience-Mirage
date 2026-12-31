@@ -3,7 +3,7 @@
 [![arXiv:2612.45911](https://img.shields.io/badge/arXiv-2612.45911-b31b1b)](https://arxiv.org/abs/2612.45911)
 [![Homepage](https://img.shields.io/badge/Homepage-agenticfinlab.github.io%2FExperience--Mirage-blue)](https://agenticfinlab.github.io/Experience-Mirage/)
 
-We identify an *experience mirage* in financial LLM agents: real trading experiences can provide misleading or harmful guidance. We examine this problem across two stages, as shown in Figure 1. During *memory formation*, trading outcomes can misrepresent past actions' contributions, leading agents to learn misleading lessons. During *memory reuse*, even lessons from trades that outperformed their reference may not apply to current decisions.
+We identify an *experience mirage* in financial LLM agents: real trading experiences can provide misleading or harmful guidance. During *memory formation*, trading outcomes can misrepresent past actions' contributions, leading agents to learn misleading lessons. During *memory reuse*, even lessons from trades that outperformed their reference may not apply to current decisions.
 
 We evaluate six memory methods and three LLMs across three market datasets using multi-year statistical analyses and controlled interventions.
 
@@ -37,7 +37,7 @@ Genuine trading experiences can provide unreliable or harmful guidance for finan
 
 ### Finding 1. Evaluating Past Actions
 
-We evaluate 1,572 trades from deterministic portfolio strategies against four reference actions on the same realized market path, after costs. On PortBench, **58/93** qualifying profitable trades earn less than leaving holdings unchanged, and **16/32** losing trades earn more, as shown in Figure 2(a). Ranking the 125 eligible PortBench trades by return or contribution selects only three of the same 13 trades in the top decile, as shown in Figure 2(c).
+We evaluate 1,572 trades from deterministic portfolio strategies against four reference actions on the same realized market path, after costs. On PortBench, **58/93** qualifying profitable trades earn less than leaving holdings unchanged, and **16/32** losing trades earn more, as shown in Figure 2(a).
 
 ![Among eligible PortBench trades, 58 are profitable but underperform holding. The other panels compare disagreement across references and overlap between trade rankings.](docs/figures/historical-trade-rankings.png)
 
@@ -54,7 +54,7 @@ We evaluate 1,572 trades from deterministic portfolio strategies against four re
 
 ### Finding 2. From Historical Feedback to Trading Advice
 
-To test the effect of changing historical feedback, we replace portfolio-outcome feedback with action contribution and compare subsequent returns. The reference here is a neutral mean–variance allocation.
+We replace portfolio-outcome feedback with action contribution and compare subsequent returns. The reference here is a neutral mean–variance allocation.
 
 As panels (a)–(c) of Figure 3 show, contribution-based feedback raises returns in **18/36** cases, with a mean difference of +0.85 percentage points (pp) and a range from −35.66 to +40.01 pp. FinMem improves in 7/9 settings, Reflexion in 5/9, and Mem0 and AgeMem in 3/9 each.
 
@@ -74,7 +74,7 @@ Both experiments use a neutral mean–variance reference.
 
 #### Case Study
 
-A January 2022 action receives negative absolute feedback but positive contribution relative to the neutral allocation. With negative feedback, GLM warns about momentum in sideways markets. With positive contribution, it endorses momentum with volatility screening, noting limited evidence. In the same April 2022 state, this advice accompanies greater NVDA and ETH exposure, whose subsequent declines lower mean monthly net return from **−5.67%** to **−14.34%**, as shown in Figure 4.
+With negative absolute feedback, GLM warns about momentum in sideways markets. With positive contribution, it endorses momentum with volatility screening, noting limited evidence. In April 2022, mean monthly net return is **−5.67%** under absolute feedback and **−14.34%** under contribution feedback.
 
 <p align="center">
   <img src="docs/figures/experience-mirage-case.png" width="700" alt="After the same January trade, GLM warns against momentum under absolute feedback and favors it under contribution feedback. The April portfolios differ in their exposure to NVDA and ETH.">
@@ -89,9 +89,9 @@ The notebooks paraphrase GLM's advice after absolute feedback (blue) and feedbac
 
 ### Finding 3. Judging Whether an Experience Applies
 
-At each eligible month, the agent receives up to six mature candidates, current state and holdings, and up to twelve settled examples of past memory reuse, termed historical transfer examples. It chooses a candidate to *apply* or *invert*, or selects *ignore*.
+At each eligible month, the agent receives up to six mature candidates, current state and holdings, and up to twelve settled examples of past memory reuse. It chooses a candidate to *apply* or *invert*, or selects *ignore*.
 
-With full information, agents outperform no memory in only **5/9** settings (55.6%) and the credit-only rule in **4/9**, as shown in panels (a) and (b) of Figure 5. No LLM outperforms no memory on all three datasets.
+With full information, agents outperform no memory in only **5/9** LLM–dataset settings and the credit-only rule in **4/9**, as shown in panels (a) and (b) of Figure 5. No LLM outperforms no memory on all three datasets.
 
 ![Cumulative returns and local utility from memory selection, with losses from harmful reuse and gains missed when a better choice was available.](docs/figures/selection-and-regret.png)
 
@@ -110,7 +110,7 @@ With full information, agents outperform no memory in only **5/9** settings (55.
 
 ### Finding 4. Does Stronger Reasoning Improve Memory Reuse?
 
-We compare Hy3 and Doubao's thinking modes under original evidence with fixed holdings and candidates. Holding original evidence fixed and changing only thinking, Hy3 gains 60.08 bp per month on SP500 but loses 40.00 bp on FF49. Both directions remain after multiplicity adjustment. Doubao's thinking effects are smaller and uncertain in all three markets.
+We compare Hy3 and Doubao's thinking modes under original evidence with fixed holdings and candidates. With thinking enabled, Hy3 gains 60.08 bp per month on SP500 but loses 40.00 bp on FF49. Both directions remain after multiplicity adjustment. Doubao's thinking effects are smaller and uncertain in all three markets.
 
 On SP500, **18/22** Hy3 switches to ignore avoid losses, whereas **28/36** switches on FF49 discard beneficial actions.
 
@@ -165,19 +165,14 @@ python examples/reproduction/reproduce_figures.py
 
 The scripts write CSV analyses and 25 LaTeX files to `outputs/tables/` and all 15 figures to `outputs/figures/`.
 
+To run only the historical trade analysis, use [`python examples/historical_evaluation/run.py`](examples/historical_evaluation/run.py).
+
 ## Running experiments
-
-To compare the same trades under different reference strategies, run the [historical trade analysis](examples/historical_evaluation/run.py) on the archived trades.
-
-~~~bash
-python examples/historical_evaluation/run.py
-~~~
 
 To collect new decisions, follow the [installation guide](docs/installation.md#market-replay-and-inference) and [experiment protocols](docs/experiments.md). Live model calls require explicit opt-in and your own credentials.
 
 - [Rolling portfolios](examples/rolling_evaluation/run.py) and [memory formation](examples/memory_formation/run.py) let you vary the feedback agents receive.
 - [Experience reuse](examples/experience_reuse/run.py) and [controlled experiments](examples/controlled_experiments/run.py) let you vary the information available at decision time.
-- [Reasoning experiments](examples/reasoning/run.py) compare decisions with reasoning enabled and disabled.
 
 ## Acknowledgments and license
 
