@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents</title>
+  <meta name="description" content="Yuxuan Zhao and Sijia Chen study how real trading experiences can mislead financial LLM agents when they form and reuse memories.">
+  <link rel="canonical" href="https://agenticfinlab.github.io/Experience-Mirage/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">Experience Mirage</a>
+    <nav aria-label="Sections">
+      <a href="#overview">Overview</a>
+      <a href="#findings">Findings</a>
+      <a href="#citation">Citation</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Real Returns, <em>Misleading Lessons:</em>
+        <span>Experience Mirage in Financial LLM Agents</span>
+      </h1>
+      <p class="authors">Yuxuan Zhao <span aria-hidden="true">·</span> Sijia Chen</p>
+      <p class="affiliation">The Hong Kong University of Science and Technology (Guangzhou)</p>
+      <div class="links">
+        <a class="primary" href="https://arxiv.org/pdf/2612.45911">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M9 12h6M9 16h5"/></svg>
+          Paper
+        </a>
+        <a href="https://github.com/AgenticFinLab/Experience-Mirage">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 6-6 6 6 6M16.5 6l6 6-6 6M14 3l-4 18"/></svg>
+          Code
+        </a>
+        <a href="https://github.com/AgenticFinLab/Experience-Mirage/tree/main/results">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></svg>
+          Data
+        </a>
+      </div>
+    </div>
+
+    <section id="overview" class="wrap">
+      <div>
+        <p class="label">Overview</p>
+        <h2>Can a profitable trade teach the wrong lesson?</h2>
+        <p>Suppose an agent rebalances its portfolio and earns 10%. Keeping the same holdings would have earned 15%. If the agent remembers the profit as a sign that rebalancing worked, it gives the trade too much credit.</p>
+        <p>Even a trade that helped once can hurt when repeated under different conditions. We call this <strong>experience mirage</strong>. It can arise both when agents form memories and when they reuse them.</p>
+      </div>
+      <figure>
+        <a href="figure-1.svg" aria-label="View Figure 1 at full size">
+          <img src="figure-1.svg" width="1000" height="679" alt="In the first example, rebalancing earns five percentage points less than holding. In the second, repeating a rebalance that once added five points now costs five points.">
+        </a>
+        <figcaption>Figure 1. Memory formation and reuse in two illustrative trades.</figcaption>
+      </figure>
+    </section>
+
+    <section id="findings" class="wrap">
+      <h2>Key findings</h2>
+      <p>We evaluated six memory methods across three large language models and three market datasets.</p>
+      <div class="results">
+        <div>
+          <h3>Evaluating a trade</h3>
+          <p><strong>58 of 93</strong> profitable trades in the eligible PortBench sample earned less than keeping the original holdings.</p>
+        </div>
+        <div>
+          <h3>Learning from feedback</h3>
+          <p><strong>18 of 36</strong> comparisons across four memory methods showed higher cumulative returns after we switched from portfolio returns to action contributions as feedback.</p>
+        </div>
+        <div>
+          <h3>Reusing experience</h3>
+          <p><strong>5 of 9</strong> model–market pairs saw higher returns with memory than without it. No model benefited across all three markets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="wrap">
+      <div class="citation-title">
+        <h2>Citation</h2>
+        <button hidden type="button" id="copy">Copy BibTeX</button>
+      </div>
+      <pre tabindex="0"><code>@misc{zhao2026experiencemirage,
+  title         = {Real Returns, Misleading Lessons: {Experience Mirage} in Financial {LLM} Agents},
+  author        = {Zhao, Yuxuan and Chen, Sijia},
+  year          = {2026},
+  eprint        = {2612.45911},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2612.45911}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://arxiv.org/abs/2612.45911">arXiv:2612.45911 ↗</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <script>
+    const copy = document.querySelector("#copy");
+    if (navigator.clipboard) {
+      copy.hidden = false;
+      copy.setAttribute("aria-live", "polite");
+      copy.addEventListener("click", async () => {
+        const code = document.querySelector("code");
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          copy.textContent = "Copied";
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          copy.textContent = "Text selected";
+        }
+        setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

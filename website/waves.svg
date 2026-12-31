@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 424" preserveAspectRatio="none" fill="none" stroke="#6396dd" stroke-width="1">
+  <defs>
+    <path id="left" d="M-40 146C110 155 108 352 265 304S441 277 585 402"/>
+    <path id="right" d="M870 410C1030 242 1092 401 1208 274S1335 95 1490 116"/>
+    <g id="pair">
+      <use href="#left"/>
+      <use href="#right"/>
+    </g>
+    <g id="ribbon">
+      <use href="#pair"/>
+      <use href="#pair" transform="translate(0 10) scale(1 .985)"/>
+      <use href="#pair" transform="translate(0 20) scale(1 .97)"/>
+      <use href="#pair" transform="translate(0 30) scale(1 .955)"/>
+    </g>
+  </defs>
+  <use href="#ribbon"/>
+  <use href="#ribbon" transform="translate(0 40) scale(1 .94)"/>
+  <use href="#ribbon" transform="translate(0 80) scale(1 .88)"/>
+  <use href="#ribbon" transform="translate(0 120) scale(1 .82)"/>
+  <use href="#ribbon" transform="translate(0 160) scale(1 .76)"/>
+</svg>
