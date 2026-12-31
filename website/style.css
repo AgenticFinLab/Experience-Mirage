@@ -76,7 +76,7 @@ figcaption strong { font-weight: 650; }
 
 #fig-1 figcaption { text-align: center; margin-top: 8px; }
 #findings { padding-block: 30px 40px; }
-.finding-list { list-style: none; padding: 0; margin: 16px 0 22px; }
+.finding-list { list-style: none; padding: 0; margin: 16px 0 0; }
 .finding-list li + li { border-top: 1px solid var(--rule); }
 .finding-list a {
   display: grid;
@@ -100,15 +100,6 @@ figcaption strong { font-weight: 650; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23214fb7' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h17m-7-7 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .finding-list a:is(:hover, :focus-visible) { color: var(--blue); }
-.takeaway {
-  background: #f3f7ff;
-  color: var(--ink);
-  font: italic clamp(21px, 1.65vw, 25px)/1.4 var(--serif);
-  text-align: center;
-  text-wrap: balance;
-  padding: 20px 5%;
-  margin: 0;
-}
 
 #results { padding-bottom: 0; }
 article {
@@ -174,7 +165,8 @@ summary::-webkit-details-marker { display: none; }
 .guide-body p { margin: 0; padding-block: 12px; border-top: 1px solid var(--rule); }
 .guide-body > p:last-child { padding-bottom: 0; }
 
-#framework > p { max-width: 103ch; }
+#framework > p + p { max-width: 103ch; }
+#framework > p strong { color: inherit; font-weight: 600; }
 math { font-family: "Cambria Math", math; }
 .measures {
   display: grid;
