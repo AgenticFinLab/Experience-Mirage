@@ -25,7 +25,7 @@ Genuine trading experiences can provide unreliable or harmful guidance for finan
 
 ---
 
-## Key Findings
+### Key Findings
 
 **01**&emsp;Real trading outcomes can **mislabel past actions**.&nbsp;[↗](#finding-1-real-trading-outcomes-can-mislabel-past-actions "View results for Finding 1")
 
@@ -37,9 +37,9 @@ Genuine trading experiences can provide unreliable or harmful guidance for finan
 
 ---
 
-## Experimental Results
+### Experimental Results
 
-### Finding 1. Real trading outcomes can mislabel past actions.
+#### Finding 1. Real trading outcomes can mislabel past actions.
 
 We evaluate 1,572 trades from deterministic portfolio strategies against four reference actions on the same realized market path, after costs. On PortBench, **58/93** qualifying profitable trades earn less than leaving holdings unchanged, and **16/32** losing trades earn more, as shown in Figure 2(a).
 
@@ -58,7 +58,7 @@ We evaluate 1,572 trades from deterministic portfolio strategies against four re
 
 ---
 
-### Finding 2. Changing historical feedback changes trading advice without consistently improving decisions.
+#### Finding 2. Changing historical feedback changes trading advice without consistently improving decisions.
 
 We replace portfolio-outcome feedback with action contribution and compare subsequent returns. The reference here is a neutral mean–variance allocation.
 
@@ -82,7 +82,7 @@ Both experiments use a neutral mean–variance reference.
 
 ---
 
-#### Case Study
+##### Case Study
 
 With negative absolute feedback, GLM warns about momentum in sideways markets. With positive contribution, it endorses momentum with volatility screening, noting limited evidence. In April 2022, mean monthly net return is **−5.67%** under absolute feedback and **−14.34%** under contribution feedback.
 
@@ -99,7 +99,7 @@ The notebooks paraphrase GLM's advice after absolute feedback (blue) and feedbac
 
 ---
 
-### Finding 3. Agents struggle to identify which experiences benefit current decisions.
+#### Finding 3. Agents struggle to identify which experiences benefit current decisions.
 
 At each eligible month, the agent receives up to six mature candidates, current state and holdings, and up to twelve settled examples of past memory reuse. It chooses a candidate to *apply* or *invert*, or selects *ignore*.
 
@@ -122,7 +122,7 @@ With full information, agents outperform no memory in only **5/9** LLM–dataset
 
 ---
 
-### Finding 4. Stronger reasoning can help agents avoid harmful reuse but also lead them to forgo profitable actions.
+#### Finding 4. Stronger reasoning can help agents avoid harmful reuse but also lead them to forgo profitable actions.
 
 We compare Hy3 and Doubao's thinking modes under original evidence with fixed holdings and candidates. With thinking enabled, Hy3 gains 60.08 bp per month on SP500 but loses 40.00 bp on FF49. Both directions remain after multiplicity adjustment. Doubao's thinking effects are smaller and uncertain in all three markets.
 
@@ -148,7 +148,7 @@ On SP500, **18/22** Hy3 switches to ignore avoid losses, whereas **28/36** switc
 
 ---
 
-## Code and experimental data
+### Code and experimental data
 
 | Experiment | Released records | Resources |
 | :--- | :--- | :--- |
@@ -162,7 +162,7 @@ The [reproduction guide](docs/reproduction.md) maps the paper's figures and tabl
 
 ---
 
-## Installation
+### Installation
 
 Use a virtual environment with Python 3.11 or later.
 
@@ -174,7 +174,7 @@ python -m pip install -e .
 
 ---
 
-## Reproducing the results
+### Reproducing the results
 
 Run both commands from the repository root. They use the [released records](results/) and require no model API keys or market data downloads.
 
@@ -189,7 +189,7 @@ To run only the historical trade analysis, use [`python examples/historical_eval
 
 ---
 
-## Running experiments
+### Running experiments
 
 To collect new decisions, follow the [installation guide](docs/installation.md#market-replay-and-inference) and [experiment protocols](docs/experiments.md). Live model calls require explicit opt-in and your own credentials.
 
@@ -198,13 +198,13 @@ To collect new decisions, follow the [installation guide](docs/installation.md#m
 
 ---
 
-## Acknowledgments and license
+### Acknowledgments and license
 
 We thank the developers of [PortBench](https://github.com/AgenticFinLab/portbench) and the memory systems used in this study. The code is released under the [Apache 2.0 license](LICENSE). See [sources and acknowledgments](docs/reference.md) for upstream implementations and data sources.
 
 ---
 
-## Citation
+### Citation
 
 ~~~bibtex
 @misc{zhao2026experiencemirage,
@@ -217,3 +217,5 @@ We thank the developers of [PortBench](https://github.com/AgenticFinLab/portbenc
   url           = {https://arxiv.org/abs/2612.45911}
 }
 ~~~
+
+---
