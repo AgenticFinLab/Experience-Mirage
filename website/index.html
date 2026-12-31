@@ -14,8 +14,9 @@
     <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">Experience Mirage</a>
     <nav aria-label="Sections">
       <a href="#overview">Overview</a>
-      <a href="#framework">Framework</a>
       <a href="#findings">Findings</a>
+      <a href="#framework">Framework</a>
+      <a href="#results">Results</a>
       <a href="#reproducibility">Reproducibility</a>
       <a href="#citation">Citation</a>
     </nav>
@@ -56,9 +57,20 @@
           <img src="figure-1.svg" width="1000" height="679" alt="Experience mirage: genuine trading experiences can provide unreliable or harmful guidance for financial agents.">
         </a>
         <figcaption>
-          <strong>Figure 1.</strong> <em>Experience mirage</em>: genuine trading experiences can provide unreliable or harmful guidance for financial agents. (a) <em>Memory formation</em>: trading outcomes can mislead the evaluation of past actions. (b) <em>Memory reuse</em>: a trade that beat its reference may yield unsuitable guidance for a new decision.
+          <strong>Figure 1.</strong> <em>Experience mirage</em>.
         </figcaption>
       </figure>
+    </section>
+
+    <section id="findings" class="wrap">
+      <h2>Key Findings</h2>
+      <ol class="finding-list">
+        <li><a href="#finding-1">Real trading outcomes can mislabel past actions.</a></li>
+        <li><a href="#finding-2">Changing historical feedback changes trading&nbsp;advice without consistently improving decisions.</a></li>
+        <li><a href="#finding-3">Agents struggle to identify which experiences benefit current decisions.</a></li>
+        <li><a href="#finding-4">Stronger reasoning can help agents avoid harmful&nbsp;reuse but also lead them to forgo profitable actions.</a></li>
+      </ol>
+      <p class="takeaway">Reliable financial memory requires correctly evaluating past&nbsp;actions and judging whether their lessons apply to current decisions.</p>
     </section>
 
     <section id="framework" class="wrap">
@@ -92,8 +104,8 @@
       </details>
     </section>
 
-    <section id="findings" class="wrap">
-      <h2>Key findings</h2>
+    <section id="results" class="wrap">
+      <h2>Experimental Results</h2>
       <article id="finding-1">
         <h3><em>Finding 1:</em> <span>Real trading outcomes can mislabel past actions.</span></h3>
         <p>On PortBench, <strong>58/93</strong> qualifying profitable trades earn less than leaving holdings unchanged, and <strong>16/32</strong> losing trades earn more, as shown in <a href="#fig-2">Figure 2(a)</a>.</p>
@@ -336,10 +348,12 @@ python examples/reproduction/reproduce_figures.py</code></pre>
       <button type="button" autofocus>Close</button>
     </div>
     <div class="sheet"><button type="button" aria-label="Zoom in"></button></div>
+    <p id="overview-caption" hidden><em>Experience mirage</em>: genuine trading experiences can provide unreliable or harmful guidance for financial agents. (a) <em>Memory formation</em>: trading outcomes can mislead the evaluation of past actions. (b) <em>Memory reuse</em>: a trade that beat its reference may yield unsuitable guidance for a new decision.</p>
   </dialog>
   <script>
     const viewer = document.querySelector("#viewer");
     const sheet = viewer.querySelector(".sheet");
+    const overviewCaption = viewer.querySelector("#overview-caption");
     const zoom = sheet.querySelector("button");
     const image = new Image();
     zoom.append(image);
@@ -349,8 +363,11 @@ python examples/reproduction/reproduce_figures.py</code></pre>
         event.preventDefault();
         image.src = link.href;
         image.alt = link.querySelector("img").alt;
-        viewer.querySelector("strong").textContent = link.closest("figure")
-          .querySelector("figcaption strong").textContent + " " + image.alt;
+        const figure = link.closest("figure");
+        overviewCaption.hidden = figure.id !== "fig-1";
+        viewer.querySelector("#figure-title").textContent = overviewCaption.hidden
+          ? figure.querySelector("figcaption strong").textContent + " " + image.alt
+          : figure.querySelector("figcaption").textContent.trim();
         zoom.classList.remove("zoomed");
         zoom.setAttribute("aria-label", "Zoom in");
         viewer.showModal();
