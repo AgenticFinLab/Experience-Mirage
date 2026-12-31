@@ -25,10 +25,13 @@ Genuine trading experiences can provide unreliable or harmful guidance for finan
 
 ## Key Findings
 
-1. [Real trading outcomes can mislabel past actions.](#finding-1-evaluating-past-actions)
-2. [Changing historical feedback changes trading advice without consistently improving decisions.](#finding-2-from-historical-feedback-to-trading-advice)
-3. [Agents struggle to identify which experiences benefit current decisions.](#finding-3-judging-whether-an-experience-applies)
-4. [Stronger reasoning can help agents avoid harmful reuse but also lead them to forgo profitable actions.](#finding-4-does-stronger-reasoning-improve-memory-reuse)
+**01**&emsp;Real trading outcomes can **mislabel past actions**.&nbsp;[↗](#finding-1-evaluating-past-actions "View results for Finding 1")
+
+**02**&emsp;Changing historical feedback changes trading advice **without consistently improving decisions**.&nbsp;[↗](#finding-2-from-historical-feedback-to-trading-advice "View results for Finding 2")
+
+**03**&emsp;Agents **struggle to identify which experiences benefit current decisions**.&nbsp;[↗](#finding-3-judging-whether-an-experience-applies "View results for Finding 3")
+
+**04**&emsp;Stronger reasoning can help agents **avoid harmful reuse** but also lead them to **forgo profitable actions**.&nbsp;[↗](#finding-4-does-stronger-reasoning-improve-memory-reuse "View results for Finding 4")
 
 ## Experimental Results
 
