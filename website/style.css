@@ -211,11 +211,19 @@ math { font-family: "Cambria Math", math; }
 }
 .supplement summary:hover { background: #eaf1ff; }
 .supplement summary::after { flex: none; margin-left: auto; color: var(--blue); }
-.supplement summary span { font-weight: 400; color: var(--text); }
 .setup-text, .case-text { font-size: 16px; }
-#case-study { max-width: 1060px; margin: 32px auto 0; }
-#case-study strong { white-space: nowrap; }
+
+#case-study { max-width: 1060px; margin: 40px auto 0; padding: 0; }
+#case-title {
+  margin: 0;
+  text-align: center;
+  font: 400 clamp(23px, 1.85vw, 27px)/1.2 var(--serif);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+#case-study > p { margin-top: 6px; text-align: center; }
 #fig-4 .enlarge { width: min(90%, 880px); margin-inline: auto; }
+
 .resource-title > a { color: var(--blue); font-size: 15px; font-weight: 600; }
 .resource-title > a:hover { text-decoration: underline; text-underline-offset: .22em; }
 #reproducibility pre { margin-top: 14px; padding-block: 17px; }
@@ -272,7 +280,6 @@ dialog:has(#overview-caption:not([hidden])) .sheet button:not(.zoomed) img { max
   nav { gap: 15px; font-size: 14px; }
   nav a:first-child, nav a[href="#framework"], nav a[href="#reproducibility"], nav a[href="#results"] { display: none; }
   .resource-title { flex-wrap: wrap; gap: 10px; }
-  .supplement summary span { font-size: 14px; }
   h1 { font-size: clamp(33px, 10.5vw, 50px); }
   h1 span { margin-top: 14px; font-size: .61em; }
   .hero { padding-block: 42px 36px; }
