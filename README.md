@@ -1,20 +1,21 @@
 # Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents
 
 [![arXiv:2612.45911](https://img.shields.io/badge/arXiv-2612.45911-b31b1b)](https://arxiv.org/abs/2612.45911)
-[![GitHub Code](https://img.shields.io/badge/GitHub-Code-24292f?logo=github)](experience_mirage/)
 [![Homepage](https://img.shields.io/badge/Homepage-agenticfinlab.github.io%2FExperience--Mirage-blue)](https://agenticfinlab.github.io/Experience-Mirage/)
+
+**Can a financial agent learn the wrong lesson from a profitable trade?**
+
+**(a) Memory formation.** Suppose an agent rebalances its portfolio and earns 10%. It remembers the trade as a success, even though keeping the original holdings would have earned 15%.
+
+**(b) Memory reuse.** In a different example, rebalancing beat holding by five percentage points. The agent rebalances again under new market conditions and earns 5% when holding would have earned 10%.
+
+We call this **experience mirage**. Our multi-year experiments examine both stages across six memory methods, three large language models and three market datasets.
 
 <p align="center">
   <a href="docs/figures/financial-memory-gaps.pdf">
     <img src="docs/figures/financial-memory-gaps.png" width="580" alt="An illustrative rebalance earns 10% while holding earns 15%. In a second example, repeating a previously helpful rebalance costs five percentage points.">
   </a>
 </p>
-
-**Can a financial agent learn the wrong lesson from a profitable trade?**
-
-A trade can make money and still earn less than leaving the portfolio unchanged. Even a trade that helped in the past can hurt when the agent repeats it under different market conditions.
-
-We call this **experience mirage**. We study how agents form and reuse memories in multi-year experiments with six memory methods, three large language models and three market datasets.
 
 ## Main findings
 
