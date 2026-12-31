@@ -198,12 +198,6 @@ To collect new decisions, follow the [installation guide](docs/installation.md#m
 
 ---
 
-### Acknowledgments and license
-
-We thank the developers of [PortBench](https://github.com/AgenticFinLab/portbench) and the memory systems used in this study. The code is released under the [Apache 2.0 license](LICENSE). See [sources and acknowledgments](docs/reference.md) for upstream implementations and data sources.
-
----
-
 ### Citation
 
 ~~~bibtex
