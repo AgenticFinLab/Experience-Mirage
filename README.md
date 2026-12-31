@@ -1,53 +1,93 @@
 # Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents
 
-**Yuxuan Zhao** and **Sijia Chen** (corresponding author)
+[![arXiv:2612.45911](https://img.shields.io/badge/arXiv-2612.45911-b31b1b)](https://arxiv.org/abs/2612.45911)
+[![GitHub Code](https://img.shields.io/badge/GitHub-Code-24292f?logo=github)](experience_mirage/)
+[![Homepage](https://img.shields.io/badge/Homepage-agenticfinlab.github.io%2FExperience--Mirage-blue)](https://agenticfinlab.github.io/Experience-Mirage/)
 
-The Hong Kong University of Science and Technology (Guangzhou)
+<p align="center">
+  <a href="docs/figures/financial-memory-gaps.pdf">
+    <img src="docs/figures/financial-memory-gaps.png" width="580" alt="An illustrative rebalance earns 10% while holding earns 15%. In a second example, repeating a previously helpful rebalance costs five percentage points.">
+  </a>
+</p>
 
-Contact [Sijia Chen](mailto:sijiachen@hkust-gz.edu.cn)
+**Can a financial agent learn the wrong lesson from a profitable trade?**
 
-A portfolio can make money even when the latest rebalance earned less than leaving the holdings alone. An agent that stores the trade as a success may learn the wrong lesson. Even a trade that beat its reference can hurt the portfolio when reused. We study both problems across six memory methods, three market panels and three main language models.
+A trade can make money and still earn less than leaving the portfolio unchanged. Even a trade that helped in the past can hurt when the agent repeats it under different market conditions.
 
-[arXiv:2612.45911](https://arxiv.org/abs/2612.45911) · [Citation](#citation) · [Study overview (Figure 1)](docs/figures/financial-memory-gaps.pdf) · [Figure and table index](docs/reproduction.md) · [Experiments](docs/experiments.md) · [Data](docs/datasets.md)
+We call this **experience mirage**. We study how agents form and reuse memories in multi-year experiments with six memory methods, three large language models and three market datasets.
 
-## Reproduce the results
+## Main findings
 
-Use Python 3.11 or newer in a virtual environment. Run from a source checkout so the configuration and result files remain available.
+### Do profitable trades reflect good decisions?
+
+Of the 93 profitable trades in our PortBench sample, **58 earned less than holding the original portfolio**. We ranked all 125 eligible trades by net return and again by how much each trade earned relative to holding. Only three trades made the top 13 in both rankings.
+
+![Among eligible PortBench trades, 58 are profitable but underperform holding. The other panels compare disagreement across references and overlap between trade rankings.](docs/figures/historical-trade-rankings.png)
+
+### Does measuring a trade's contribution improve future decisions?
+
+We compared two ways of giving agents feedback on past trades. One reports the portfolio return. The other measures how much the chosen allocation contributed relative to a neutral portfolio. Using contribution-based feedback improved cumulative net returns in **18 of 36 comparisons** across four memory methods, three models and three markets. The change ranged from −35.66 to +40.01 percentage points.
+
+![Paired returns under the two feedback rules from 2022 to 2025, followed by monthly return differences when both decisions start from the same holdings.](docs/figures/feedback-return-effects.png)
+
+### Can agents recognize when experience is useful?
+
+Agents could apply a lesson from a past trade, invert it or ignore it. We showed them current market conditions and the outcomes of earlier attempts to reuse memories. With this information, agents beat the no-memory baseline in **5 of 9 model–market pairs**. No model did so in all three markets.
+
+![Cumulative returns and local utility from memory selection, with losses from harmful reuse and gains missed when a better choice was available.](docs/figures/selection-and-regret.png)
+
+## Code and experimental data
+
+| Experiment | Released records | Resources |
+| :--- | :--- | :--- |
+| Historical attribution | 6,288 policy and 13,536 agent trade–reference pairs | [Code](experience_mirage/attribution/) · [Data](results/attribution/) |
+| Memory formation | Rolling accounts and 72 fixed portfolio states | [Code](experience_mirage/memory/) · [Data](results/formation/) |
+| Memory reuse | Candidate experiences, choices and 18 portfolio paths | [Code](experience_mirage/applicability/) · [Data](results/reuse/) |
+| Controlled experiments | 5,184 scored decisions | [Code](experience_mirage/controlled/) · [Data](results/controlled/) |
+| Reasoning | 4,608 decisions across Hy3 and Doubao | [Code](examples/reasoning/run.py) · [Data](results/reasoning/) |
+
+The [reproduction guide](docs/reproduction.md) maps the paper's figures and tables to their inputs. The [market data guide](docs/datasets.md) describes the PortBench, SP500 and FF49 panels and how to prepare the daily prices for new simulations.
+
+## Installation
+
+Use a virtual environment with Python 3.11 or later.
 
 ~~~bash
 git clone https://github.com/AgenticFinLab/Experience-Mirage.git
 cd Experience-Mirage
 python -m pip install -e .
+~~~
+
+## Reproducing the results
+
+Run both commands from the repository root. They use the [released records](results/) and require no model API keys or market data downloads.
+
+~~~bash
 python examples/reproduction/reproduce_tables.py
 python examples/reproduction/reproduce_figures.py
 ~~~
 
-Open `outputs/tables/` for CSV analyses and 25 LaTeX table files. Open `outputs/figures/` for the overview and 14 regenerated figures. This workflow is offline after installation. It needs neither model credentials nor price downloads.
+The scripts write CSV analyses and 25 LaTeX files to `outputs/tables/` and all 15 figures to `outputs/figures/`.
 
-## What the experiments show
+## Running experiments
 
-![Trade returns, contributions and changes in the highest-ranked experiences](docs/figures/historical-trade-rankings.png)
+To compare the same trades under different reference strategies, run the [historical trade analysis](examples/historical_evaluation/run.py) on the archived trades.
 
-- **Evaluating a trade.** Of 93 profitable trades in the eligible PortBench policy sample, 58 earned less than leaving the holdings unchanged. The choice of reference also changes the ranking of past trades.
-- **Learning from feedback.** Contribution feedback improved cumulative net returns in 18 of 36 primary comparisons. We report the other 18 mixed-feedback comparisons separately.
-- **Reusing experience.** A local gain compares choices from the same starting holdings. A rolling gain includes the later effects of diverging holdings, memory and trading costs.
-- **Reasoning.** Switching to ignore can avoid a loss or forgo a gain. The matched thinking experiments measure both effects.
+~~~bash
+python examples/historical_evaluation/run.py
+~~~
 
-## Run new experiments
+To collect new decisions, follow the [installation guide](docs/installation.md#market-replay-and-inference) and [experiment protocols](docs/experiments.md). Live model calls require explicit opt-in and your own credentials.
 
-See [installation](docs/installation.md) and [protocols and commands](docs/experiments.md) for the optional model, data and upstream memory dependencies. The intervention commands enumerate their design by default. The rolling command defaults to deterministic test responses. Only opt into inference with your own credentials and budget.
+- [Rolling portfolios](examples/rolling_evaluation/run.py) and [memory formation](examples/memory_formation/run.py) let you vary the feedback agents receive.
+- [Experience reuse](examples/experience_reuse/run.py) and [controlled experiments](examples/controlled_experiments/run.py) let you vary the information available at decision time.
+- [Reasoning experiments](examples/reasoning/run.py) compare decisions with reasoning enabled and disabled.
 
-| Directory | Contents |
-| --- | --- |
-| [experience_mirage](experience_mirage/) | Memory, portfolio, attribution, selection, interventions, evaluation and plotting code |
-| [configs](configs/) | Model parameters, fixed universes, controls and statistical settings |
-| [examples](examples/) | Experiment and reproduction entry points |
-| [results](results/) | De-identified experiment records, derived inputs, estimates and drawing data |
-| [tests](tests/) | Offline checks of assignment counts, scoring and trading semantics |
+## Acknowledgments and license
+
+We thank the developers of [PortBench](https://github.com/AgenticFinLab/portbench) and the memory systems used in this study. The code is released under the [Apache 2.0 license](LICENSE). See [sources and acknowledgments](docs/reference.md) for upstream implementations and data sources.
 
 ## Citation
-
-If you use this code or the released results, please cite our paper.
 
 ~~~bibtex
 @misc{zhao2026experiencemirage,
@@ -60,7 +100,3 @@ If you use this code or the released results, please cite our paper.
   url           = {https://arxiv.org/abs/2612.45911}
 }
 ~~~
-
-## Acknowledgments and license
-
-We thank the developers of PortBench and the memory systems used in this study. The project code is released under [Apache-2.0](LICENSE). [Sources and acknowledgments](docs/reference.md) identify upstream implementations, market data and third-party materials.
