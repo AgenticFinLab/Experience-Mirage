@@ -11,7 +11,7 @@ body {
   font: 17px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
   color: var(--text);
 }
-.wrap { width: min(1140px, 88%); margin-inline: auto; }
+.wrap { width: min(1140px, calc(100% - 64px)); margin-inline: auto; }
 a { text-decoration: none; color: inherit; }
 a:hover, button:hover { color: var(--blue); }
 :focus-visible { outline: 3px solid #7cacf3; outline-offset: 4px; }
@@ -60,7 +60,7 @@ h1 span { display: block; font-size: .65em; line-height: 1.2; letter-spacing: -.
 .links .primary svg { width: 21px; height: 21px; }
 button { padding: 9px 15px; font-size: 14px; cursor: pointer; }
 
-section { padding-block: 52px; }
+section { padding-block: 40px; }
 section + section, footer, article + article { border-top: 1px solid var(--rule); }
 h2 { font-size: clamp(34px, 3.15vw, 46px); letter-spacing: -.035em; line-height: 1.12; }
 p { margin: 16px 0 0; text-wrap: pretty; }
@@ -75,7 +75,7 @@ figcaption { font-size: 14px; line-height: 1.5; margin-top: 15px; color: #4a5f79
 figcaption strong { font-weight: 650; }
 
 #fig-1 figcaption { text-align: center; margin-top: 8px; }
-#findings { padding-block: 30px 40px; }
+#findings { padding-block: 30px 26px; }
 .finding-list { list-style: none; padding: 0; margin: 16px 0 0; }
 .finding-list li + li { border-top: 1px solid var(--rule); }
 .finding-list a {
@@ -103,8 +103,8 @@ figcaption strong { font-weight: 650; }
 
 #results { padding-bottom: 0; }
 article {
-  --indent: 156px;
-  padding-block: 40px 44px;
+  --indent: clamp(136px, 11vw, 156px);
+  padding-block: 32px 34px;
 }
 article:first-of-type { padding-top: 30px; }
 h3 {
@@ -116,9 +116,9 @@ h3 {
   text-wrap: balance;
 }
 h3 em { color: var(--blue); }
-article > p { margin: 12px 0 0 var(--indent); max-width: 91ch; }
+article > p { margin-top: 12px; letter-spacing: -.006em; }
 article > p strong { font-weight: 650; color: var(--blue); font-variant-numeric: tabular-nums; }
-article figure { margin: 30px auto 0; max-width: 1060px; }
+article figure { margin: 24px auto 0; max-width: 1060px; }
 article figcaption { font-size: 15px; }
 .panel-guide summary {
   display: flex;
@@ -153,11 +153,11 @@ summary::-webkit-details-marker { display: none; }
 }
 .panel-guide summary:hover .guide-label { text-decoration: underline; text-underline-offset: .22em; }
 .panel-guide[open] .guide-label::after, .supplement[open] summary::after { transform: translateY(3px) rotate(225deg); }
-.guide-body { margin: 16px auto 0; max-width: 960px; }
+.guide-body { margin-top: 14px; }
 .guide-body table { width: 100%; border-collapse: collapse; text-align: left; }
 .guide-body tr { border-top: 1px solid var(--rule); }
 .guide-body th, .guide-body td { padding: 13px 0; vertical-align: top; }
-.guide-body th { width: 31%; padding-right: 24px; font-weight: 600; color: var(--ink); }
+.guide-body th { width: 27%; padding-right: 16px; font-weight: 600; color: var(--ink); }
 .guide-body th span { display: grid; grid-template-columns: 32px 1fr; }
 .guide-body th span + span { margin-top: 4px; }
 .guide-body b { color: var(--blue); font-weight: 600; }
@@ -165,16 +165,16 @@ summary::-webkit-details-marker { display: none; }
 .guide-body p { margin: 0; padding-block: 12px; border-top: 1px solid var(--rule); }
 .guide-body > p:last-child { padding-bottom: 0; }
 
-#framework > p + p { max-width: 103ch; }
 #framework > p strong { color: inherit; font-weight: 600; }
 math { font-family: "Cambria Math", math; }
 .measures {
+  --gap: clamp(12px, 5vw - 34px, 20px);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin: 32px 0;
+  margin: 26px 0;
 }
-.measures > div { padding-right: 30px; }
-.measures > div + div { border-left: 1px solid var(--rule); padding-left: 30px; }
+.measures > div { padding-right: var(--gap); }
+.measures > div + div { border-left: 1px solid var(--rule); padding-left: var(--gap); }
 .measures > div:last-child { padding-right: 0; }
 .measures dt { font-size: 18px; font-weight: 600; color: var(--ink); }
 .measures dd { margin: 0; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
@@ -203,14 +203,12 @@ math { font-family: "Cambria Math", math; }
 .supplement summary:hover { background: #eaf1ff; }
 .supplement summary::after { flex: none; margin-left: auto; color: var(--blue); }
 .supplement summary span { font-weight: 400; color: var(--text); }
-.setup-text, .case-text { max-width: 92ch; margin: 20px auto 0; }
+.setup-text, .case-text { font-size: 16px; }
 #case-study { max-width: 1060px; margin: 26px auto 0; }
 #case-study strong { white-space: nowrap; }
-#fig-4 figcaption { max-width: 96ch; margin-inline: auto; }
 .resource-title > a { color: var(--blue); font-size: 15px; font-weight: 600; }
 .resource-title > a:hover { text-decoration: underline; text-underline-offset: .22em; }
 #reproducibility pre { margin-top: 14px; padding-block: 17px; }
-#reproducibility p { max-width: 105ch; }
 
 pre { margin: 24px 0 0; padding: 24px 28px; overflow-x: auto; background: #f4f7fc; border-radius: 8px; }
 pre, code { font: 14px/1.7 ui-monospace, Consolas, monospace; color: var(--ink); }
@@ -240,7 +238,12 @@ dialog:has(#overview-caption:not([hidden])) .sheet button:not(.zoomed) img { max
 .sheet .zoomed { width: 160%; cursor: zoom-out; }
 .sheet .zoomed img { max-height: none; }
 
+@media (min-width: 881px) and (max-width: 1160px) {
+  #framework > p { font-size: clamp(14px, 1.47vw, 17px); text-wrap: balance; }
+  .finding-list a, .measures dt { font-size: min(18px, 1.8vw); }
+}
 @media (max-width: 880px) {
+  .wrap { width: 88%; }
   .measures { grid-template-columns: 1fr; row-gap: 24px; }
   .measures > div + div { border-left: 0; padding-left: 0; }
   .measures > div { padding-right: 0; }
@@ -249,7 +252,6 @@ dialog:has(#overview-caption:not([hidden])) .sheet button:not(.zoomed) img { max
   #overview figure { width: min(100%, 570px); margin: auto; }
   section { padding-block: 44px; }
   h3 { display: block; }
-  article > p { margin-left: 0; }
 }
 @media (max-width: 650px) {
   body { font-size: 16px; }
