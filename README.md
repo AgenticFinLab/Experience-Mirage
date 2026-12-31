@@ -3,13 +3,9 @@
 [![arXiv:2612.45911](https://img.shields.io/badge/arXiv-2612.45911-b31b1b)](https://arxiv.org/abs/2612.45911)
 [![Homepage](https://img.shields.io/badge/Homepage-agenticfinlab.github.io%2FExperience--Mirage-blue)](https://agenticfinlab.github.io/Experience-Mirage/)
 
-**Can a financial agent learn the wrong lesson from a profitable trade?**
+We identify an *experience mirage* in financial LLM agents: real trading experiences can provide misleading or harmful guidance. We examine this problem across two stages, as shown in Figure 1. During *memory formation*, trading outcomes can misrepresent past actions' contributions, leading agents to learn misleading lessons. During *memory reuse*, even lessons from trades that outperformed their reference may not apply to current decisions.
 
-**(a) Memory formation.** Suppose an agent rebalances its portfolio and earns 10%. It remembers the trade as a success, even though keeping the original holdings would have earned 15%.
-
-**(b) Memory reuse.** In a different example, rebalancing beat holding by five percentage points. The agent rebalances again under new market conditions and earns 5% when holding would have earned 10%.
-
-We call this **experience mirage**. Our multi-year experiments examine both stages across six memory methods, three large language models and three market datasets.
+We evaluate six memory methods and three LLMs across three market datasets using multi-year statistical analyses and controlled interventions.
 
 <p align="center">
   <a href="docs/figures/financial-memory-gaps.pdf">
