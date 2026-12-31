@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Real Returns, Misleading Lessons: Experience Mirage in Financial LLM Agents</title>
-  <meta name="description" content="Yuxuan Zhao and Sijia Chen study how real trading experiences can mislead financial LLM agents when they form and reuse memories.">
+  <meta name="description" content="We identify an experience mirage in financial LLM agents: real trading experiences can provide misleading or harmful guidance.">
   <link rel="canonical" href="https://agenticfinlab.github.io/Experience-Mirage/">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="stylesheet" href="style.css">
@@ -14,7 +14,9 @@
     <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">Experience Mirage</a>
     <nav aria-label="Sections">
       <a href="#overview">Overview</a>
+      <a href="#framework">Framework</a>
       <a href="#findings">Findings</a>
+      <a href="#reproducibility">Reproducibility</a>
       <a href="#citation">Citation</a>
     </nav>
   </header>
@@ -26,69 +28,301 @@
       </h1>
       <p class="authors">Yuxuan Zhao <span aria-hidden="true">·</span> Sijia Chen</p>
       <p class="affiliation">The Hong Kong University of Science and Technology (Guangzhou)</p>
+      <!-- arXiv and GitHub icons from Simple Icons (CC0). -->
       <div class="links">
         <a class="primary" href="https://arxiv.org/pdf/2612.45911">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M9 12h6M9 16h5"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>
           Paper
         </a>
         <a href="https://github.com/AgenticFinLab/Experience-Mirage">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 6-6 6 6 6M16.5 6l6 6-6 6M14 3l-4 18"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
           Code
         </a>
         <a href="https://github.com/AgenticFinLab/Experience-Mirage/tree/main/results">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></svg>
-          Data
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 4 16 4 16 0v-13M4 12c0 4 16 4 16 0"/></svg>
+          Results
         </a>
       </div>
     </div>
 
     <section id="overview" class="wrap">
       <div>
-        <p class="label">Overview</p>
-        <h2>Can a profitable trade teach the wrong lesson?</h2>
-        <p>Suppose an agent rebalances its portfolio and earns 10%. Keeping the same holdings would have earned 15%. If the agent remembers the profit as a sign that rebalancing worked, it gives the trade too much credit.</p>
-        <p>Even a trade that helped once can hurt when repeated under different conditions. We call this <strong>experience mirage</strong>. It can arise both when agents form memories and when they reuse them.</p>
+        <h2>Overview</h2>
+        <p>We identify an <em>experience mirage</em> in financial LLM agents: real trading experiences can provide misleading or harmful guidance. We examine this problem across two stages, as shown in <a href="#fig-1">Figure 1</a>. During <em>memory formation</em>, trading outcomes can misrepresent past actions' contributions, leading agents to learn misleading lessons. During <em>memory reuse</em>, even lessons from trades that outperformed their reference may not apply to current decisions.</p>
+        <p>We evaluate six memory methods and three LLMs across three market datasets using multi-year statistical analyses and controlled interventions.</p>
       </div>
-      <figure>
-        <a href="figure-1.svg" aria-label="View Figure 1 at full size">
-          <img src="figure-1.svg" width="1000" height="679" alt="In the first example, rebalancing earns five percentage points less than holding. In the second, repeating a rebalance that once added five points now costs five points.">
+      <figure id="fig-1">
+        <a class="enlarge" href="figure-1.svg" aria-label="Enlarge Figure 1">
+          <img src="figure-1.svg" width="1000" height="679" alt="Experience mirage: genuine trading experiences can provide unreliable or harmful guidance for financial agents.">
         </a>
-        <figcaption>Figure 1. Memory formation and reuse in two illustrative trades.</figcaption>
+        <figcaption>
+          <strong>Figure 1.</strong> <em>Experience mirage</em>: genuine trading experiences can provide unreliable or harmful guidance for financial agents. (a) <em>Memory formation</em>: trading outcomes can mislead the evaluation of past actions. (b) <em>Memory reuse</em>: a trade that beat its reference may yield unsuitable guidance for a new decision.
+        </figcaption>
       </figure>
+    </section>
+
+    <section id="framework" class="wrap">
+      <h2>Evaluation Framework</h2>
+      <p>Let <math alttext="s"><mi>s</mi></math> and <math alttext="t"><mi>t</mi></math> denote historical and current decision times, with <math alttext="R_s(a)"><msub><mi>R</mi><mi>s</mi></msub><mo>(</mo><mi>a</mi><mo>)</mo></math> and <math alttext="R_t(a)"><msub><mi>R</mi><mi>t</mi></msub><mo>(</mo><mi>a</mi><mo>)</mo></math> denoting the return after costs from action <math alttext="a"><mi>a</mi></math> over the respective holding periods. Within each action comparison, we fix initial holdings, the realized market path, and the execution and cost model.</p>
+      <dl class="measures">
+        <div>
+          <dt>Portfolio outcome</dt>
+          <dd><math display="block" alttext="Y_s = R_s(a_s)"><msub><mi>Y</mi><mi>s</mi></msub><mo>=</mo><msub><mi>R</mi><mi>s</mi></msub><mo>(</mo><msub><mi>a</mi><mi>s</mi></msub><mo>)</mo></math></dd>
+          <dd>It records how much the portfolio gained or lost.</dd>
+        </div>
+        <div>
+          <dt>Historical action contribution</dt>
+          <dd><math display="block" alttext="C_s = J_s(a_s) - J_s(a_s^{\mathrm{ref}})"><msub><mi>C</mi><mi>s</mi></msub><mo>=</mo><msub><mi>J</mi><mi>s</mi></msub><mo>(</mo><msub><mi>a</mi><mi>s</mi></msub><mo>)</mo><mo>−</mo><msub><mi>J</mi><mi>s</mi></msub><mo>(</mo><msubsup><mi>a</mi><mi>s</mi><mtext>ref</mtext></msubsup><mo>)</mo></math></dd>
+          <dd>Positive and negative contributions indicate that the historical action outperforms or underperforms the reference, respectively.</dd>
+        </div>
+        <div>
+          <dt>Current reuse value</dt>
+          <dd><math display="block" alttext="U_t(m) = R_t(a_t^m) - R_t(a_t^0)"><msub><mi>U</mi><mi>t</mi></msub><mo>(</mo><mi>m</mi><mo>)</mo><mo>=</mo><msub><mi>R</mi><mi>t</mi></msub><mo>(</mo><msubsup><mi>a</mi><mi>t</mi><mi>m</mi></msubsup><mo>)</mo><mo>−</mo><msub><mi>R</mi><mi>t</mi></msub><mo>(</mo><msubsup><mi>a</mi><mi>t</mi><mn>0</mn></msubsup><mo>)</mo></math></dd>
+          <dd>A positive value means that using the experience improves the current decision's return after costs.</dd>
+        </div>
+      </dl>
+      <details id="setup" class="supplement">
+        <summary>Experimental Setup</summary>
+        <div class="setup-text">
+          <p>We evaluate GLM-5.3-Flash, Hy3, and Doubao-Seed-2.0-Pro on three market datasets: PortBench, a multi-asset dataset; SP500, a fixed set of 50 representative S&amp;P 500 stocks; and FF49, a collection of 49 industry portfolios. The main rolling evaluation spans 2022–2025, with 48 monthly decision points.</p>
+          <p>We adapt six memory methods to a shared portfolio framework: FinMem (layered financial memory), Reflexion (verbal reflection), Mem0 (fact extraction and updating), AgeMem (operation-based memory management), MemHarness (principle reconstruction), and Experience-Following (reuse-based experience maintenance). They differ in experience storage, updating, retrieval, and presentation to agents.</p>
+          <p>Each month, agents update memory with settled feedback and generate asset signals from current information and retrieved experiences. A shared optimizer converts these signals into portfolio allocations. Paired conditions use the same market data, portfolio constraints, and execution and cost model. We report cumulative net returns and compare local returns from the same current holdings.</p>
+          <p>The historical audit uses <math alttext="J_s=R_s"><msub><mi>J</mi><mi>s</mi></msub><mo>=</mo><msub><mi>R</mi><mi>s</mi></msub></math> and compares four reference actions: unchanged holdings, constrained equal weight, neutral mean–variance, and inverse volatility. The rolling feedback study uses a cost-adjusted, risk-sensitive score and a neutral mean–variance allocation as its reference.</p>
+        </div>
+      </details>
     </section>
 
     <section id="findings" class="wrap">
       <h2>Key findings</h2>
-      <p>We evaluated six memory methods across three large language models and three market datasets.</p>
-      <div class="results">
-        <div>
-          <h3>Evaluating a trade</h3>
-          <p><strong>58 of 93</strong> profitable trades in the eligible PortBench sample earned less than keeping the original holdings.</p>
-        </div>
-        <div>
-          <h3>Learning from feedback</h3>
-          <p><strong>18 of 36</strong> comparisons across four memory methods showed higher cumulative returns after we switched from portfolio returns to action contributions as feedback.</p>
-        </div>
-        <div>
-          <h3>Reusing experience</h3>
-          <p><strong>5 of 9</strong> model–market pairs saw higher returns with memory than without it. No model benefited across all three markets.</p>
-        </div>
+      <article id="finding-1">
+        <h3><em>Finding 1:</em> <span>Real trading outcomes can mislabel past actions.</span></h3>
+        <p>On PortBench, <strong>58/93</strong> qualifying profitable trades earn less than leaving holdings unchanged, and <strong>16/32</strong> losing trades earn more, as shown in <a href="#fig-2">Figure 2(a)</a>.</p>
+        <figure id="fig-2">
+          <a class="enlarge" href="figure-2.svg" aria-label="Enlarge Figure 2">
+            <img src="figure-2.svg" width="1000" height="333" loading="lazy" alt="How portfolio returns and action contributions evaluate the same trades.">
+          </a>
+          <figcaption>
+            <details class="panel-guide">
+              <summary>
+                <span><strong>Figure 2.</strong> How portfolio returns and action contributions evaluate the same trades.</span>
+                <span class="guide-label">Panel details</span>
+              </summary>
+              <div class="guide-body">
+                <table aria-label="Figure 2 panel descriptions">
+                  <tr>
+                    <th scope="row">
+                      <span><b>(a)</b> Trade vs. hold returns</span>
+                    </th>
+                    <td>Of 125 eligible PortBench trades, 93 earned positive net returns. The shaded region contains the 58 profitable trades that earned less than holding the original portfolio.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(b)</b> Reference sensitivity</span>
+                    </th>
+                    <td>Bars show the fraction of trades with opposite return and contribution signs for each reference, with date-clustered 95% intervals. Eligibility requires both absolute magnitudes to reach 50 basis points under that reference.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(c)</b> Ranking overlap</span>
+                    </th>
+                    <td>The same 125 trades are ranked by net return and by contribution relative to holding. Each curve gives the fraction shared by the two highest- or lowest-ranked lists as their size increases from 5% to 50% of the sample, rounded up to a whole trade. At 10%, the two top lists share three of 13 trades and the bottom lists share none. The dashed line gives expected overlap for two independent random rankings.</td>
+                  </tr>
+                </table>
+              </div>
+            </details>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article id="finding-2">
+        <h3><em>Finding 2:</em> <span>Changing historical feedback changes trading&nbsp;advice without consistently improving decisions.</span></h3>
+        <p>As panels (a)–(c) of <a href="#fig-3">Figure 3</a> show, contribution-based feedback raises returns in <strong>18/36</strong> cases, with a mean difference of +0.85 percentage points (pp) and a range from −35.66 to +40.01 pp. FinMem improves in 7/9 settings, Reflexion in 5/9, and Mem0 and AgeMem in 3/9 each.</p>
+        <figure id="fig-3">
+          <a class="enlarge" href="figure-3.svg" aria-label="Enlarge Figure 3">
+            <img src="figure-3.svg" width="1000" height="602" loading="lazy" alt="How historical feedback affects net returns.">
+          </a>
+          <figcaption>
+            <details class="panel-guide">
+              <summary>
+                <span><strong>Figure 3.</strong> How historical feedback affects net returns.</span>
+                <span class="guide-label">Panel details</span>
+              </summary>
+              <div class="guide-body">
+                <table aria-label="Figure 3 panel descriptions">
+                  <tr>
+                    <th scope="row">
+                      <span><b>(a)</b> PortBench · rolling</span>
+                      <span><b>(b)</b> SP500 · rolling</span>
+                      <span><b>(c)</b> FF49 · rolling</span>
+                    </th>
+                    <td>Each line connects cumulative returns under outcome and contribution feedback over 2022–2025. Counts show how often contribution feedback improves returns across nine settings per method.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(d)</b> PortBench · fixed holdings</span>
+                      <span><b>(e)</b> SP500 · fixed holdings</span>
+                      <span><b>(f)</b> FF49 · fixed holdings</span>
+                    </th>
+                    <td>With holdings fixed and no risk penalty, each dot gives the one-month return difference between reference-subtracted and absolute feedback, averaged over two draws. Diamonds and labels give the mean over 24 months.</td>
+                  </tr>
+                </table>
+                <p>Both experiments use a neutral mean–variance reference.</p>
+              </div>
+            </details>
+          </figcaption>
+        </figure>
+        <details id="case-study" class="supplement">
+          <summary><strong>Case Study</strong> <span>Two lessons GLM drew from the same January trade on PortBench.</span></summary>
+          <figure id="fig-4">
+            <a class="enlarge" href="figure-4.svg" aria-label="Enlarge Figure 4">
+              <img src="figure-4.svg" width="1000" height="328" loading="lazy" alt="Two lessons GLM drew from the same January trade on PortBench.">
+            </a>
+            <figcaption><strong>Figure 4.</strong> The notebooks paraphrase GLM's advice after absolute feedback (blue) and feedback relative to the neutral mean–variance allocation (orange). In April, the second portfolio held 10% each in NVDA and ETH. Both assets fell, and that portfolio lost 8.67 percentage points more. Weights and net returns average two draws from identical starting holdings.</figcaption>
+          </figure>
+          <div class="case-text">
+            <p>A paired GLM momentum case shows how historical evaluation informs the next decision. A January 2022 action receives negative absolute feedback but positive contribution relative to the neutral allocation. With negative feedback, GLM warns about momentum in sideways markets; with positive contribution, it endorses momentum with volatility screening, noting limited evidence. In the same April 2022 state, this advice accompanies greater NVDA and ETH exposure, whose subsequent declines lower mean monthly net return from −5.67% to −14.34%, as shown in <a href="#fig-4">Figure 4</a>. Trading costs are slightly lower in the contribution condition. Historical evaluation changes GLM's strategy recommendation but does not establish that momentum will help the current decision.</p>
+            <p>The same issue can arise when advice becomes more cautious. In a second paired case, contribution feedback discourages volatile momentum positions before the November 2023 cryptocurrency rally, reducing exposure from 62.5% to 20.0% and net return from 16.39% to 7.51%. These cases were selected after inspecting results; the complete traces and their scope are given in <a href="https://arxiv.org/pdf/2612.45911#page=22">Appendix C.5</a>. They show how evaluations of individual actions become broader recommendations, without identifying an individual sentence's causal effect.</p>
+          </div>
+        </details>
+      </article>
+
+      <article id="finding-3">
+        <h3><em>Finding 3:</em> <span>Agents struggle to identify which experiences benefit current decisions.</span></h3>
+        <p>With full information, agents outperform no memory in only <strong>5/9</strong> settings (55.6%) and the credit-only rule in <strong>4/9</strong>, as shown in panels (a) and (b) of <a href="#fig-5">Figure 5</a>. No LLM outperforms no memory on all three datasets.</p>
+        <figure id="fig-5">
+          <a class="enlarge" href="figure-5.svg" aria-label="Enlarge Figure 5">
+            <img src="figure-5.svg" width="1000" height="584" loading="lazy" alt="Returns and regret from memory selection.">
+          </a>
+          <figcaption>
+            <details class="panel-guide">
+              <summary>
+                <span><strong>Figure 5.</strong> Returns and regret from memory selection.</span>
+                <span class="guide-label">Panel details</span>
+              </summary>
+              <div class="guide-body">
+                <table aria-label="Figure 5 panel descriptions">
+                  <tr>
+                    <th scope="row">
+                      <span><b>(a)</b> Full − no memory</span>
+                      <span><b>(b)</b> Full − credit only</span>
+                    </th>
+                    <td>Cumulative return differences between full information and each control, averaged over two draws along each policy's own holdings path.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(c)</b> Local utility differences</span>
+                    </th>
+                    <td>Local utility differences from common holdings relative to shuffled transfer outcomes and masked state.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(d)</b> Selection outcomes</span>
+                    </th>
+                    <td>Each row shows 48 decisions under the original cue display. Hatching marks harmful reuse or ignore when a profitable alternative existed.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(e)</b> Regret components</span>
+                    </th>
+                    <td>Losses below ignore and forgone gains sum to mean regret.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(f)</b> Regret distribution</span>
+                    </th>
+                    <td>Each curve gives the share of 144 decisions per market above each regret threshold. Dots mark medians.</td>
+                  </tr>
+                </table>
+              </div>
+            </details>
+          </figcaption>
+        </figure>
+      </article>
+
+      <article id="finding-4">
+        <h3><em>Finding 4:</em> <span>Stronger reasoning can help agents avoid harmful&nbsp;reuse but also lead them to forgo profitable actions.</span></h3>
+        <p>On SP500, <strong>18/22</strong> Hy3 switches to ignore avoid losses, whereas <strong>28/36</strong> switches on FF49 discard beneficial actions.</p>
+        <figure id="fig-6">
+          <a class="enlarge" href="figure-6.svg" aria-label="Enlarge Figure 6">
+            <img src="figure-6.svg" width="1000" height="584" loading="lazy" alt="Effects of thinking and transfer evidence.">
+          </a>
+          <figcaption>
+            <details class="panel-guide">
+              <summary>
+                <span><strong>Figure 6.</strong> Effects of thinking and transfer evidence.</span>
+                <span class="guide-label">Panel details</span>
+              </summary>
+              <div class="guide-body">
+                <p>(a)–(c) We compare Hy3 with thinking on and off under original evidence.</p>
+                <table aria-label="Figure 6 panel descriptions">
+                  <tr>
+                    <th scope="row">
+                      <span><b>(a)</b> Switches to ignore</span>
+                    </th>
+                    <td>Bars show losses avoided and gains forgone by switching to ignore, averaged over all 96 pairs per market. Squares mark the net contribution.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(b)</b> Avoided losses / switches</span>
+                    </th>
+                    <td>Each dot shows one switch. Counts give losses avoided out of all switches.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(c)</b> Thinking on − off</span>
+                    </th>
+                    <td>Running mean utility change across all choices.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(d)</b> Choice response</span>
+                    </th>
+                    <td>With thinking enabled, response indices adjust for identical-prompt disagreement.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(e)</b> Original − reversed evidence</span>
+                    </th>
+                    <td>Original minus sign-reversed evidence, averaged over two displays and two repeats per month. Bars span the middle half of 24 monthly differences.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <span><b>(f)</b> Net utility difference</span>
+                    </th>
+                    <td>Evidence response and mean utility difference for each model and market.</td>
+                  </tr>
+                </table>
+              </div>
+            </details>
+          </figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="reproducibility" class="wrap">
+      <div class="resource-title">
+        <h2>Reproducibility</h2>
+        <a href="https://github.com/AgenticFinLab/Experience-Mirage/blob/main/docs/reproduction.md">Reproduction guide <span aria-hidden="true">↗</span></a>
       </div>
+      <p>After <a href="https://github.com/AgenticFinLab/Experience-Mirage/blob/main/docs/installation.md">installation</a>, run these commands at the repository root.</p>
+      <pre tabindex="0"><code>python examples/reproduction/reproduce_tables.py
+python examples/reproduction/reproduce_figures.py</code></pre>
+      <p>Both commands operate on the archived study in <a href="https://github.com/AgenticFinLab/Experience-Mirage/tree/main/results">results</a>. No API key, price feed or private repository is required. The <a href="https://github.com/AgenticFinLab/Experience-Mirage/blob/main/docs/experiments.md">experiment guide</a> describes the separate runs for collecting new decisions.</p>
     </section>
 
     <section id="citation" class="wrap">
-      <div class="citation-title">
+      <div class="resource-title">
         <h2>Citation</h2>
         <button hidden type="button" id="copy">Copy BibTeX</button>
       </div>
-      <pre tabindex="0"><code>@misc{zhao2026experiencemirage,
-  title         = {Real Returns, Misleading Lessons: {Experience Mirage} in Financial {LLM} Agents},
-  author        = {Zhao, Yuxuan and Chen, Sijia},
-  year          = {2026},
-  eprint        = {2612.45911},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.AI},
-  url           = {https://arxiv.org/abs/2612.45911}
+      <pre tabindex="0"><code><span class="entry">@misc</span>{<span class="key">zhao2026experiencemirage</span>,
+  <span class="field">title</span>         = {Real Returns, Misleading Lessons: {Experience Mirage} in Financial {LLM} Agents},
+  <span class="field">author</span>        = {Zhao, Yuxuan and Chen, Sijia},
+  <span class="field">year</span>          = {2026},
+  <span class="field">eprint</span>        = {2612.45911},
+  <span class="field">archivePrefix</span> = {arXiv},
+  <span class="field">primaryClass</span>  = {cs.AI},
+  <span class="field">url</span>           = {https://arxiv.org/abs/2612.45911}
 }</code></pre>
     </section>
   </main>
@@ -96,13 +330,52 @@
     <a href="https://arxiv.org/abs/2612.45911">arXiv:2612.45911 ↗</a>
     <a href="#top">Back to top ↑</a>
   </footer>
+  <dialog id="viewer" aria-labelledby="figure-title">
+    <div class="toolbar">
+      <strong id="figure-title"></strong>
+      <button type="button" autofocus>Close</button>
+    </div>
+    <div class="sheet"><button type="button" aria-label="Zoom in"></button></div>
+  </dialog>
   <script>
+    const viewer = document.querySelector("#viewer");
+    const sheet = viewer.querySelector(".sheet");
+    const zoom = sheet.querySelector("button");
+    const image = new Image();
+    zoom.append(image);
+    document.querySelectorAll(".enlarge").forEach(link => {
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.src = link.href;
+        image.alt = link.querySelector("img").alt;
+        viewer.querySelector("strong").textContent = link.closest("figure")
+          .querySelector("figcaption strong").textContent + " " + image.alt;
+        zoom.classList.remove("zoomed");
+        zoom.setAttribute("aria-label", "Zoom in");
+        viewer.showModal();
+        sheet.scrollTo(0, 0);
+      });
+    });
+    zoom.addEventListener("click", event => {
+      const x = event.detail ? event.offsetX / image.clientWidth : 0.5;
+      const y = event.detail ? event.offsetY / image.clientHeight : 0.5;
+      const enlarged = zoom.classList.toggle("zoomed");
+      zoom.setAttribute("aria-label", enlarged ? "Zoom out" : "Zoom in");
+      sheet.scrollTo(x * image.clientWidth - sheet.clientWidth / 2,
+                     y * image.clientHeight - sheet.clientHeight / 2);
+    });
+    viewer.querySelector("button").addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", event => {
+      if (event.target === viewer) viewer.close();
+    });
+
     const copy = document.querySelector("#copy");
     if (navigator.clipboard) {
       copy.hidden = false;
       copy.setAttribute("aria-live", "polite");
       copy.addEventListener("click", async () => {
-        const code = document.querySelector("code");
+        const code = document.querySelector("#citation code");
         try {
           await navigator.clipboard.writeText(code.textContent);
           copy.textContent = "Copied";
