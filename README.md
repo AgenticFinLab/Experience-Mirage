@@ -23,19 +23,23 @@ Genuine trading experiences can provide unreliable or harmful guidance for finan
 
 </details>
 
+---
+
 ## Key Findings
 
-**01**&emsp;Real trading outcomes can **mislabel past actions**.&nbsp;[↗](#finding-1-evaluating-past-actions "View results for Finding 1")
+**01**&emsp;Real trading outcomes can **mislabel past actions**.&nbsp;[↗](#finding-1-real-trading-outcomes-can-mislabel-past-actions "View results for Finding 1")
 
-**02**&emsp;Changing historical feedback changes trading advice **without consistently improving decisions**.&nbsp;[↗](#finding-2-from-historical-feedback-to-trading-advice "View results for Finding 2")
+**02**&emsp;Changing historical feedback changes trading advice **without consistently improving decisions**.&nbsp;[↗](#finding-2-changing-historical-feedback-changes-trading-advice-without-consistently-improving-decisions "View results for Finding 2")
 
-**03**&emsp;Agents **struggle to identify which experiences benefit current decisions**.&nbsp;[↗](#finding-3-judging-whether-an-experience-applies "View results for Finding 3")
+**03**&emsp;Agents **struggle to identify which experiences benefit current decisions**.&nbsp;[↗](#finding-3-agents-struggle-to-identify-which-experiences-benefit-current-decisions "View results for Finding 3")
 
-**04**&emsp;Stronger reasoning can help agents **avoid harmful reuse** but also lead them to **forgo profitable actions**.&nbsp;[↗](#finding-4-does-stronger-reasoning-improve-memory-reuse "View results for Finding 4")
+**04**&emsp;Stronger reasoning can help agents **avoid harmful reuse** but also lead them to **forgo profitable actions**.&nbsp;[↗](#finding-4-stronger-reasoning-can-help-agents-avoid-harmful-reuse-but-also-lead-them-to-forgo-profitable-actions "View results for Finding 4")
+
+---
 
 ## Experimental Results
 
-### Finding 1. Evaluating Past Actions
+### Finding 1. Real trading outcomes can mislabel past actions.
 
 We evaluate 1,572 trades from deterministic portfolio strategies against four reference actions on the same realized market path, after costs. On PortBench, **58/93** qualifying profitable trades earn less than leaving holdings unchanged, and **16/32** losing trades earn more, as shown in Figure 2(a).
 
@@ -52,9 +56,13 @@ We evaluate 1,572 trades from deterministic portfolio strategies against four re
 
 </details>
 
-### Finding 2. From Historical Feedback to Trading Advice
+---
+
+### Finding 2. Changing historical feedback changes trading advice without consistently improving decisions.
 
 We replace portfolio-outcome feedback with action contribution and compare subsequent returns. The reference here is a neutral mean–variance allocation.
+
+The main analysis covers **36 LLM–method–dataset comparisons** (4 memory methods × 3 LLMs × 3 market datasets), nine each for Reflexion, Mem0, FinMem, and AgeMem. The 18 MemHarness and Experience-Following comparisons are reported separately.
 
 As panels (a)–(c) of Figure 3 show, contribution-based feedback raises returns in **18/36** cases, with a mean difference of +0.85 percentage points (pp) and a range from −35.66 to +40.01 pp. FinMem improves in 7/9 settings, Reflexion in 5/9, and Mem0 and AgeMem in 3/9 each.
 
@@ -72,6 +80,8 @@ Both experiments use a neutral mean–variance reference.
 
 </details>
 
+---
+
 #### Case Study
 
 With negative absolute feedback, GLM warns about momentum in sideways markets. With positive contribution, it endorses momentum with volatility screening, noting limited evidence. In April 2022, mean monthly net return is **−5.67%** under absolute feedback and **−14.34%** under contribution feedback.
@@ -87,7 +97,9 @@ The notebooks paraphrase GLM's advice after absolute feedback (blue) and feedbac
 
 </details>
 
-### Finding 3. Judging Whether an Experience Applies
+---
+
+### Finding 3. Agents struggle to identify which experiences benefit current decisions.
 
 At each eligible month, the agent receives up to six mature candidates, current state and holdings, and up to twelve settled examples of past memory reuse. It chooses a candidate to *apply* or *invert*, or selects *ignore*.
 
@@ -108,7 +120,9 @@ With full information, agents outperform no memory in only **5/9** LLM–dataset
 
 </details>
 
-### Finding 4. Does Stronger Reasoning Improve Memory Reuse?
+---
+
+### Finding 4. Stronger reasoning can help agents avoid harmful reuse but also lead them to forgo profitable actions.
 
 We compare Hy3 and Doubao's thinking modes under original evidence with fixed holdings and candidates. With thinking enabled, Hy3 gains 60.08 bp per month on SP500 but loses 40.00 bp on FF49. Both directions remain after multiplicity adjustment. Doubao's thinking effects are smaller and uncertain in all three markets.
 
@@ -132,6 +146,8 @@ On SP500, **18/22** Hy3 switches to ignore avoid losses, whereas **28/36** switc
 
 </details>
 
+---
+
 ## Code and experimental data
 
 | Experiment | Released records | Resources |
@@ -144,6 +160,8 @@ On SP500, **18/22** Hy3 switches to ignore avoid losses, whereas **28/36** switc
 
 The [reproduction guide](docs/reproduction.md) maps the paper's figures and tables to their inputs. The [market data guide](docs/datasets.md) describes the PortBench, SP500 and FF49 panels and how to prepare the daily prices for new simulations.
 
+---
+
 ## Installation
 
 Use a virtual environment with Python 3.11 or later.
@@ -153,6 +171,8 @@ git clone https://github.com/AgenticFinLab/Experience-Mirage.git
 cd Experience-Mirage
 python -m pip install -e .
 ~~~
+
+---
 
 ## Reproducing the results
 
@@ -167,6 +187,8 @@ The scripts write CSV analyses and 25 LaTeX files to `outputs/tables/` and all 1
 
 To run only the historical trade analysis, use [`python examples/historical_evaluation/run.py`](examples/historical_evaluation/run.py).
 
+---
+
 ## Running experiments
 
 To collect new decisions, follow the [installation guide](docs/installation.md#market-replay-and-inference) and [experiment protocols](docs/experiments.md). Live model calls require explicit opt-in and your own credentials.
@@ -174,9 +196,13 @@ To collect new decisions, follow the [installation guide](docs/installation.md#m
 - [Rolling portfolios](examples/rolling_evaluation/run.py) and [memory formation](examples/memory_formation/run.py) let you vary the feedback agents receive.
 - [Experience reuse](examples/experience_reuse/run.py) and [controlled experiments](examples/controlled_experiments/run.py) let you vary the information available at decision time.
 
+---
+
 ## Acknowledgments and license
 
 We thank the developers of [PortBench](https://github.com/AgenticFinLab/portbench) and the memory systems used in this study. The code is released under the [Apache 2.0 license](LICENSE). See [sources and acknowledgments](docs/reference.md) for upstream implementations and data sources.
+
+---
 
 ## Citation
 
