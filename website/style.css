@@ -60,12 +60,12 @@ h1 span { display: block; font-size: .65em; line-height: 1.2; letter-spacing: -.
 .links .primary svg { width: 21px; height: 21px; }
 button { padding: 9px 15px; font-size: 14px; cursor: pointer; }
 
-section { padding-block: 40px; }
+section { padding-block: 48px; }
 section + section, footer, article + article { border-top: 1px solid var(--rule); }
 h2 { font-size: clamp(34px, 3.15vw, 46px); letter-spacing: -.035em; line-height: 1.12; }
 p { margin: 16px 0 0; text-wrap: pretty; }
 p a { color: var(--blue); }
-#overview { padding-block: 34px 26px; display: grid; grid-template-columns: 1fr 1.08fr; gap: 5%; align-items: center; }
+#overview { padding-block: 40px 32px; display: grid; grid-template-columns: 1fr 1.08fr; gap: 5%; align-items: center; }
 #overview em { color: var(--ink); }
 #overview p em { font-weight: 500; }
 figure { margin: 0; }
@@ -75,7 +75,7 @@ figcaption { font-size: 14px; line-height: 1.5; margin-top: 15px; color: #4a5f79
 figcaption strong { font-weight: 650; }
 
 #fig-1 figcaption { text-align: center; margin-top: 8px; }
-#findings { padding-block: 30px 26px; }
+#findings { padding-block: 36px 0; }
 .finding-list { list-style: none; padding: 0; margin: 16px 0 0; }
 .finding-list li + li { border-top: 1px solid var(--rule); }
 .finding-list a {
@@ -104,9 +104,9 @@ figcaption strong { font-weight: 650; }
 #results { padding-bottom: 0; }
 article {
   --indent: clamp(136px, 11vw, 156px);
-  padding-block: 32px 34px;
+  padding-block: 40px;
 }
-article:first-of-type { padding-top: 30px; }
+article:first-of-type { padding-top: 36px; }
 h3 {
   display: grid;
   grid-template-columns: var(--indent) 1fr;
@@ -204,8 +204,9 @@ math { font-family: "Cambria Math", math; }
 .supplement summary::after { flex: none; margin-left: auto; color: var(--blue); }
 .supplement summary span { font-weight: 400; color: var(--text); }
 .setup-text, .case-text { font-size: 16px; }
-#case-study { max-width: 1060px; margin: 26px auto 0; }
+#case-study { max-width: 1060px; margin: 32px auto 0; }
 #case-study strong { white-space: nowrap; }
+#fig-4 .enlarge { width: min(90%, 880px); margin-inline: auto; }
 .resource-title > a { color: var(--blue); font-size: 15px; font-weight: 600; }
 .resource-title > a:hover { text-decoration: underline; text-underline-offset: .22em; }
 #reproducibility pre { margin-top: 14px; padding-block: 17px; }
