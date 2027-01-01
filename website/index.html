@@ -7,10 +7,10 @@
   <meta name="description" content="We identify an experience mirage in financial LLM agents: real trading experiences can provide misleading or harmful guidance.">
   <link rel="canonical" href="https://agenticfinlab.github.io/Experience-Mirage/">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body id="top">
-  <header class="wrap">
+  <header>
     <a class="brand" href="#top"><img src="mark.svg" alt="" width="34" height="34">Experience Mirage</a>
     <nav aria-label="Sections">
       <a href="#overview">Overview</a>
@@ -53,7 +53,7 @@
     <section id="overview" class="wrap">
       <div>
         <h2>Overview</h2>
-        <p>We identify an <em>experience mirage</em> in financial LLM agents: real trading experiences can provide misleading or harmful guidance. We examine this problem across two stages, as shown in <a href="#fig-1">Figure 1</a>. During <em>memory formation</em>, trading outcomes can misrepresent past actions' contributions, leading agents to learn misleading lessons. During <em>memory reuse</em>, even lessons from trades that outperformed their reference may not apply to current decisions.</p>
+        <p>We identify an <em>experience mirage</em> in financial LLM agents: real trading experiences can provide misleading or harmful guidance. We examine this problem across two stages, as shown in <a href="#fig-1">Figure 1</a>. During <a class="formation" href="#fig-1"><em>memory formation</em></a>, trading outcomes can misrepresent past actions' contributions, leading agents to learn misleading lessons. During <a class="reuse" href="#fig-1"><em>memory reuse</em></a>, even lessons from trades that outperformed their reference may not apply to current decisions.</p>
         <p>We evaluate six memory methods and three LLMs across three market datasets using multi-year statistical analyses and controlled interventions.</p>
       </div>
       <figure id="fig-1">
@@ -154,9 +154,12 @@
         <h3><em>Finding 2:</em> <span>Changing historical feedback changes trading&nbsp;advice without consistently improving decisions.</span></h3>
         <p>As panels (a)–(c) of <a href="#fig-3">Figure 3</a> show, contribution-based feedback raises returns in <strong>18/36</strong> cases, with a mean difference of +0.85 percentage points (pp) and a range from −35.66 to +40.01 pp. FinMem improves in 7/9 settings, Reflexion in 5/9, and Mem0 and AgeMem in 3/9 each.</p>
         <figure id="fig-3">
-          <a class="enlarge" href="figure-3.svg" aria-label="Enlarge Figure 3">
-            <img src="figure-3.svg" width="1000" height="602" loading="lazy" alt="How historical feedback affects net returns.">
-          </a>
+          <div class="case-plot">
+            <a class="enlarge" href="figure-3.svg" aria-label="Enlarge Figure 3">
+              <img src="figure-3.svg" width="1000" height="602" loading="lazy" alt="How historical feedback affects net returns.">
+            </a>
+            <a class="case-link" href="#case-study" aria-label="Case Study"></a>
+          </div>
           <figcaption>
             <details class="panel-guide">
               <summary>
@@ -323,15 +326,18 @@
         <a href="https://github.com/AgenticFinLab/Experience-Mirage/blob/main/docs/reproduction.md">Reproduction guide <span aria-hidden="true">↗</span></a>
       </div>
       <p>After <a href="https://github.com/AgenticFinLab/Experience-Mirage/blob/main/docs/installation.md">installation</a>, run these commands at the repository root.</p>
-      <pre tabindex="0"><code>python examples/reproduction/reproduce_tables.py
+      <div class="commands">
+        <button hidden type="button" class="copy" aria-label="Copy commands"></button>
+        <pre tabindex="0"><code>python examples/reproduction/reproduce_tables.py
 python examples/reproduction/reproduce_figures.py</code></pre>
+      </div>
       <p>Both commands operate on the archived study in <a href="https://github.com/AgenticFinLab/Experience-Mirage/tree/main/results">results</a>. No API key, price feed or private repository is required. The <a href="https://github.com/AgenticFinLab/Experience-Mirage/blob/main/docs/experiments.md">experiment guide</a> describes the separate runs for collecting new decisions.</p>
     </section>
 
     <section id="citation" class="wrap">
       <div class="resource-title">
         <h2>Citation</h2>
-        <button hidden type="button" id="copy">Copy BibTeX</button>
+        <button hidden type="button" class="copy">Copy BibTeX</button>
       </div>
       <pre tabindex="0"><code><span class="entry">@misc</span>{<span class="key">zhao2026experiencemirage</span>,
   <span class="field">title</span>         = {Real Returns, Misleading Lessons: {Experience Mirage} in Financial {LLM} Agents},
@@ -351,64 +357,26 @@ python examples/reproduction/reproduce_figures.py</code></pre>
   <dialog id="viewer" aria-labelledby="figure-title">
     <div class="toolbar">
       <strong id="figure-title"></strong>
-      <button type="button" autofocus>Close</button>
+      <button type="button" id="panels" aria-controls="panel-notes" aria-expanded="false" hidden>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="2" y="3" width="16" height="14" rx="2"/><path d="M12 3v14"/>
+        </svg>
+        Panel details
+      </button>
+      <button type="button" id="close" autofocus>Close</button>
     </div>
-    <div class="sheet"><button type="button" aria-label="Zoom in"></button></div>
+    <div class="viewer-layout">
+      <div class="sheet">
+        <button type="button" id="zoom" aria-label="Zoom in">
+          <img alt="">
+          <span class="detail"></span>
+          <span class="panel-focus" aria-hidden="true" hidden></span>
+        </button>
+      </div>
+      <aside id="panel-notes" aria-labelledby="panels" hidden></aside>
+    </div>
     <p id="overview-caption" hidden><em>Experience mirage</em>: genuine trading experiences can provide unreliable or harmful guidance for financial agents. (a) <em>Memory formation</em>: trading outcomes can mislead the evaluation of past actions. (b) <em>Memory reuse</em>: a trade that beat its reference may yield unsuitable guidance for a new decision.</p>
   </dialog>
-  <script>
-    const viewer = document.querySelector("#viewer");
-    const sheet = viewer.querySelector(".sheet");
-    const overviewCaption = viewer.querySelector("#overview-caption");
-    const zoom = sheet.querySelector("button");
-    const image = new Image();
-    zoom.append(image);
-    document.querySelectorAll(".enlarge").forEach(link => {
-      link.addEventListener("click", event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        image.src = link.href;
-        image.alt = link.querySelector("img").alt;
-        const figure = link.closest("figure");
-        overviewCaption.hidden = figure.id !== "fig-1";
-        viewer.querySelector("#figure-title").textContent = overviewCaption.hidden
-          ? figure.querySelector("figcaption strong").textContent + " " + image.alt
-          : figure.querySelector("figcaption").textContent.trim();
-        zoom.classList.remove("zoomed");
-        zoom.setAttribute("aria-label", "Zoom in");
-        viewer.showModal();
-        sheet.scrollTo(0, 0);
-      });
-    });
-    zoom.addEventListener("click", event => {
-      const x = event.detail ? event.offsetX / image.clientWidth : 0.5;
-      const y = event.detail ? event.offsetY / image.clientHeight : 0.5;
-      const enlarged = zoom.classList.toggle("zoomed");
-      zoom.setAttribute("aria-label", enlarged ? "Zoom out" : "Zoom in");
-      sheet.scrollTo(x * image.clientWidth - sheet.clientWidth / 2,
-                     y * image.clientHeight - sheet.clientHeight / 2);
-    });
-    viewer.querySelector("button").addEventListener("click", () => viewer.close());
-    viewer.addEventListener("click", event => {
-      if (event.target === viewer) viewer.close();
-    });
-
-    const copy = document.querySelector("#copy");
-    if (navigator.clipboard) {
-      copy.hidden = false;
-      copy.setAttribute("aria-live", "polite");
-      copy.addEventListener("click", async () => {
-        const code = document.querySelector("#citation code");
-        try {
-          await navigator.clipboard.writeText(code.textContent);
-          copy.textContent = "Copied";
-        } catch {
-          window.getSelection().selectAllChildren(code);
-          copy.textContent = "Text selected";
-        }
-        setTimeout(() => { copy.textContent = "Copy BibTeX"; }, 1800);
-      });
-    }
-  </script>
+  <script src="site.js" defer></script>
 </body>
 </html>
